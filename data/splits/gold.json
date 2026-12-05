@@ -1,0 +1,49 @@
+{
+  "params": {
+    "size": 100,
+    "max_group": 8
+  },
+  "n_pairs": 100,
+  "n_papers": 27,
+  "labels_gold": {
+    "SUPPORTED": 28,
+    "PARTIALLY_SUPPORTED": 42,
+    "UNSUPPORTED": 27,
+    "UNCERTAIN": 3
+  },
+  "labels_all": {
+    "SUPPORTED": 305,
+    "PARTIALLY_SUPPORTED": 476,
+    "UNSUPPORTED": 296,
+    "UNCERTAIN": 34
+  },
+  "citing_papers": [
+    "https://www.semanticscholar.org/paper/007b74d4002e0794939f5e7f3104d851e7ef9d25",
+    "https://www.semanticscholar.org/paper/04e9a0a850d3d757b86ff4bfe1bdc7b53c8cc73e",
+    "https://www.semanticscholar.org/paper/059fb37fcf8b47944e11eebe295ac4ad5201c9c8",
+    "https://www.semanticscholar.org/paper/09956b99b781d4126384a642082755ce31ec6c05",
+    "https://www.semanticscholar.org/paper/1205c6bbd61b086813261cb0b76557ab84c8cbca",
+    "https://www.semanticscholar.org/paper/121ae6940e8930a50ac5c9863f0eff3751b05bb4",
+    "https://www.semanticscholar.org/paper/1c61afe34e11616794dc1fe1cc99e7912c687cec",
+    "https://www.semanticscholar.org/paper/1dfa31be2a0a20febf37a4355429e305fba2b2cc",
+    "https://www.semanticscholar.org/paper/1f69e43321e96f16bff4f110910c19f8b4dd1315",
+    "https://www.semanticscholar.org/paper/2086dc4dca34965c944ca4833230d2e0b5b88ef0",
+    "https://www.semanticscholar.org/paper/2856f39d3e9cbf96138b57335603221923dff9a4",
+    "https://www.semanticscholar.org/paper/2b5adee3cf6ed2d3b74ccd32fd6867286ef6de63",
+    "https://www.semanticscholar.org/paper/2be49dc30e72196861a34910552dda17e78175a7",
+    "https://www.semanticscholar.org/paper/2c2c8b57e3af30f009f6db2c2e48fb0bfa0d5e50",
+    "https://www.semanticscholar.org/paper/2f2400abe5a63b428f374ec6828fbfab60dc1369",
+    "https://www.semanticscholar.org/paper/2f50d29300ce8551a47aa603e834eefb0ad2d0bd",
+    "https://www.semanticscholar.org/paper/5cc58bcfb9bf39d4114eab88fca36eb0ce36afd9",
+    "https://www.semanticscholar.org/paper/5d95b04f4085f08064192984d0bde78b96c412d8",
+    "https://www.semanticscholar.org/paper/74513ec0810d5f6b913034da8ec82fae0a175b6b",
+    "https://www.semanticscholar.org/paper/7a496a068e4de4b1995a15628cc758989499e3e0",
+    "https://www.semanticscholar.org/paper/7e162acc65fec3d6770672362b347ac64456af80",
+    "https://www.semanticscholar.org/paper/8abb2333a7b473e1d9a2e7f23d007bf7e1793b59",
+    "https://www.semanticscholar.org/paper/a9a7791fe867c4a6bdcbbcc07f20c501c68858c9",
+    "https://www.semanticscholar.org/paper/aab18fc6efbc4d3dafd5658e8fe068c83c8a89cd",
+    "https://www.semanticscholar.org/paper/b3d0f0e2a42a89166c5eb23b4aecbe28df565e29",
+    "https://www.semanticscholar.org/paper/c370197b15fcd382094132bde4daa2c248b7cedf",
+    "https://www.semanticscholar.org/paper/da47e34533dbf914335393562e4e1d0e7a0316fd"
+  ]
+}
