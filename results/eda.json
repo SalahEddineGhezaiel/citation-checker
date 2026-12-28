@@ -1,0 +1,177 @@
+{
+  "n_pairs": 1111,
+  "labels": {
+    "PARTIALLY_SUPPORTED": 476,
+    "UNSUPPORTED": 296,
+    "UNCERTAIN": 34,
+    "SUPPORTED": 305
+  },
+  "citation_types": {
+    "RESULT_COMPARISON": 241,
+    "METHOD": 257,
+    "BACKGROUND": 564,
+    "MOTIVATION": 21,
+    "FUTURE_WORK": 11,
+    "EXTENSION": 17
+  },
+  "label_by_type": {
+    "BACKGROUND": {
+      "PARTIALLY_SUPPORTED": 259,
+      "UNCERTAIN": 12,
+      "SUPPORTED": 153,
+      "UNSUPPORTED": 140
+    },
+    "EXTENSION": {
+      "PARTIALLY_SUPPORTED": 8,
+      "UNCERTAIN": 1,
+      "SUPPORTED": 5,
+      "UNSUPPORTED": 3
+    },
+    "FUTURE_WORK": {
+      "SUPPORTED": 5,
+      "PARTIALLY_SUPPORTED": 5,
+      "UNSUPPORTED": 1
+    },
+    "METHOD": {
+      "PARTIALLY_SUPPORTED": 96,
+      "UNSUPPORTED": 81,
+      "UNCERTAIN": 9,
+      "SUPPORTED": 71
+    },
+    "MOTIVATION": {
+      "SUPPORTED": 7,
+      "PARTIALLY_SUPPORTED": 10,
+      "UNSUPPORTED": 4
+    },
+    "RESULT_COMPARISON": {
+      "PARTIALLY_SUPPORTED": 98,
+      "UNSUPPORTED": 67,
+      "SUPPORTED": 64,
+      "UNCERTAIN": 12
+    }
+  },
+  "numerical": {
+    "true": 299,
+    "false": 812
+  },
+  "label_if_numerical": {
+    "PARTIALLY_SUPPORTED": 110,
+    "UNSUPPORTED": 115,
+    "SUPPORTED": 64,
+    "UNCERTAIN": 10
+  },
+  "confidence": {
+    "0.7": 201,
+    "0.98": 91,
+    "0.8": 140,
+    "0.3": 10,
+    "1.0": 334,
+    "0.85": 94,
+    "0.6": 25,
+    "0.75": 6,
+    "0.95": 172,
+    "0.5": 5,
+    "0.4": 17,
+    "0.1": 2,
+    "0.2": 2,
+    "0.9": 9,
+    "0.99": 2,
+    "0.0": 1
+  },
+  "top_fields": [
+    [
+      "Medicine",
+      631
+    ],
+    [
+      "Computer Science",
+      220
+    ],
+    [
+      "Physics",
+      183
+    ],
+    [
+      "Biology",
+      111
+    ],
+    [
+      "Psychology",
+      75
+    ],
+    [
+      "Geology",
+      65
+    ],
+    [
+      "Chemistry",
+      53
+    ],
+    [
+      "Materials Science",
+      24
+    ],
+    [
+      "Geography",
+      23
+    ],
+    [
+      "Engineering",
+      22
+    ]
+  ],
+  "no_field": 95,
+  "citing_papers": 220,
+  "pairs_per_citing_paper": {
+    "min": 1,
+    "p5": 1.0,
+    "median": 4.0,
+    "p95": 14.9,
+    "max": 42
+  },
+  "distinct_cited_papers": 921,
+  "reference_years": {
+    "min": 1926,
+    "p5": 1992.0,
+    "median": 2017.0,
+    "p95": 2022.0,
+    "max": 2025
+  },
+  "words": {
+    "citation_text": {
+      "min": 6,
+      "p5": 14.0,
+      "median": 29.0,
+      "p95": 56.4,
+      "max": 125
+    },
+    "claim": {
+      "min": 5,
+      "p5": 12.0,
+      "median": 26.0,
+      "p95": 50.0,
+      "max": 125
+    },
+    "abstract": {
+      "min": 2,
+      "p5": 64.6,
+      "median": 187.0,
+      "p95": 372.4,
+      "max": 1542
+    },
+    "snippet": {
+      "min": 1,
+      "p5": 40.0,
+      "median": 70.0,
+      "p95": 85.0,
+      "max": 124
+    }
+  },
+  "quality": {
+    "duplicate_claims": 13,
+    "abstract_under_20_words": 8,
+    "replacement_char": 0,
+    "markup_in_title": 1,
+    "boilerplate_in_snippets": 12
+  }
+}
