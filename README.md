@@ -20,6 +20,9 @@ uv sync            # creates .venv and installs pinned dependencies from uv.lock
 uv run pytest      # run the tests
 ```
 
+The pretrained model needs PyTorch, a large optional download: `uv sync --extra model`. It uses an NVIDIA GPU
+if there is one. A plain `uv sync` removes it again.
+
 ## Data
 
 We use the **SemanticCite dataset** (Haan, 2025, [arXiv:2511.16198](https://arxiv.org/abs/2511.16198)):
@@ -39,6 +42,8 @@ human-labelled gold set of 100 pairs (`data/splits/gold.json`), which is never u
 |---|---|
 | `uv run python scripts/eda.py` | Dataset statistics → `results/eda.json` |
 | `uv run python scripts/select_gold.py` | Gold-set selection → `data/splits/gold.json` |
+| `uv run python scripts/make_folds.py` | Cross-validation folds → `data/splits/folds.json` |
+| `uv run --extra model python scripts/baselines.py` | Baseline scores → `results/baselines.json` |
 
 ## Layout
 

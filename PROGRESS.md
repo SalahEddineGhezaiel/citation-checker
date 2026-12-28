@@ -13,7 +13,13 @@ Deadline: 2027-01-04, submission and defence on the same day. Day-by-day targets
 
 ## Stage 2 (Salah, branch `stage2`)
 
-- Next: step 4, cleaning, folds and baselines.
+- Done: step 4. Cleaning, 5 grouped folds (977 pairs) and baselines in `results/baselines.json`.
+  Best macro-F1 to beat: 0.487 (TF-IDF + linear); pretrained NLI without fine-tuning: 0.433.
+- GPU: `nli-deberta-v3-small` trains on the 4 GB card at batch size 4 (512 tokens), not at 8.
+- Cleaning limits: short words keep their number ("data19"), and most broken words that could be a
+  compound stay split ("spec- troscopy"). Abstracts are not cleaned.
+- Next: prepare the gold labelling from step 6 (written rules and one sheet per member), before step 5.
+- Then: step 5, the fine-tuned classifier.
 
 ## Both
 

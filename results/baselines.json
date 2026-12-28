@@ -1,0 +1,81 @@
+{
+  "n_pairs": 977,
+  "folds_seed": 0,
+  "logistic_regression": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 1000
+  },
+  "scaled_features": [
+    "lexical_similarity",
+    "nli_not_fine_tuned"
+  ],
+  "nli_model": "cross-encoder/nli-deberta-v3-small",
+  "nli_revision": "fa2804872c3b4bd748f38c0185cc85775361e735",
+  "scores": {
+    "majority": {
+      "macro_f1_mean": 0.2047,
+      "macro_f1_std": 0.0013,
+      "macro_f1_per_fold": [
+        0.2048,
+        0.203,
+        0.2066,
+        0.2046,
+        0.2048
+      ],
+      "f1_per_class_mean": {
+        "SUPPORTED": 0.0,
+        "PARTIALLY_SUPPORTED": 0.6142,
+        "UNSUPPORTED": 0.0
+      }
+    },
+    "lexical_similarity": {
+      "macro_f1_mean": 0.4755,
+      "macro_f1_std": 0.0254,
+      "macro_f1_per_fold": [
+        0.4605,
+        0.4887,
+        0.4573,
+        0.5143,
+        0.4569
+      ],
+      "f1_per_class_mean": {
+        "SUPPORTED": 0.547,
+        "PARTIALLY_SUPPORTED": 0.3404,
+        "UNSUPPORTED": 0.5393
+      }
+    },
+    "nli_not_fine_tuned": {
+      "macro_f1_mean": 0.4328,
+      "macro_f1_std": 0.0593,
+      "macro_f1_per_fold": [
+        0.4686,
+        0.4619,
+        0.3624,
+        0.3766,
+        0.4946
+      ],
+      "f1_per_class_mean": {
+        "SUPPORTED": 0.4327,
+        "PARTIALLY_SUPPORTED": 0.4158,
+        "UNSUPPORTED": 0.4501
+      }
+    },
+    "tfidf": {
+      "macro_f1_mean": 0.4874,
+      "macro_f1_std": 0.0215,
+      "macro_f1_per_fold": [
+        0.4979,
+        0.5089,
+        0.482,
+        0.4953,
+        0.4529
+      ],
+      "f1_per_class_mean": {
+        "SUPPORTED": 0.4751,
+        "PARTIALLY_SUPPORTED": 0.4831,
+        "UNSUPPORTED": 0.5039
+      }
+    }
+  }
+}

@@ -5,6 +5,8 @@ from __future__ import annotations
 import random
 from collections import Counter, defaultdict
 
+from sklearn.model_selection import StratifiedGroupKFold
+
 from citecheck.data import LABELS, Example
 
 
@@ -47,3 +49,20 @@ def select_gold(
     if best is None:
         raise ValueError(f"no combination of papers sums to exactly {size} pairs")
     return best
+
+
+def training_examples(examples: list[Example], gold_papers: set[str]) -> list[Example]:
+    """Rows usable for training: no gold paper, no UNCERTAIN label, no claim + reference repeat."""
+    kept = {}
+    for e in examples:
+        if e.citing_paper not in gold_papers and e.label != "UNCERTAIN":
+            kept.setdefault((e.claim, e.reference.url), e)
+    return list(kept.values())
+
+
+def make_folds(examples: list[Example], n_folds: int = 5, seed: int = 0) -> list[list[str]]:
+    """Split the citing papers into folds with similar label mixes; each paper is in one fold."""
+    papers = [e.citing_paper for e in examples]
+    splitter = StratifiedGroupKFold(n_splits=n_folds, shuffle=True, random_state=seed)
+    split = splitter.split(papers, [e.label for e in examples], groups=papers)
+    return [sorted({papers[i] for i in test}) for _, test in split]
