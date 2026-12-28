@@ -7,11 +7,11 @@ Deadline: 2027-01-04, submission and defence on the same day. Day-by-day targets
 - Setup: data loader, gold-set selection (100 pairs, 27 papers), dataset statistics, 7 tests, CI.
 - Workflow files, dataset link, MIT licence, committed `results/`.
 
-## Stage 1 (Salah, branch `stage1`)
+## Stage 1 (Abderrahmen, branch `stage1`)
 
 - Next: step 1, parsing and lookup.
 
-## Stage 2 (Abderrahmen, branch `stage2`)
+## Stage 2 (Salah, branch `stage2`)
 
 - Next: step 4, cleaning, folds and baselines.
 

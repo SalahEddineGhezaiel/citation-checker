@@ -72,6 +72,7 @@ a label and an evidence sentence. Agree with the other member before changing th
 | Lookups are cached on disk | Evaluation runs offline and is repeatable |
 | `results/` is committed, numbers only | Every reported number can be traced |
 | One branch per stage, merged by pull request | Parallel work, and visible contributions |
+| Stage owners swapped from the proposal: Abderrahmen on Stage 1, Salah on Stage 2 | Salah has the GPU and more time for training |
 | SciFact as an extra test set, never for training | Checks the model on expert labels from another source |
 | MIT licence for the code | Lets others reuse it; does not cover the dataset |
 
@@ -96,7 +97,7 @@ Steps 1-3 and 4-5 run in parallel. Submission and defence are both on 2027-01-04
 If time runs out, drop SciFact first, then use fewer seeds. Never drop the baselines, the gold set
 or the error analysis.
 
-### 1. Parsing and lookup (Stage 1, Salah)
+### 1. Parsing and lookup (Stage 1, Abderrahmen)
 - Goal: turn a pasted text and bibliography into looked-up references.
 - Build: `[n]` marker and entry parser; lookup client with a disk cache that
   records the date; choice of service.
@@ -104,12 +105,12 @@ or the error analysis.
   network calls, an unreadable entry or a failed lookup is reported instead of crashing or being called
   "not found", and the tests pass offline.
 
-### 2. Matching (Stage 1, Salah)
+### 2. Matching (Stage 1, Abderrahmen)
 - Goal: decide found / mismatched / not found.
 - Build: comparison of title, authors and year, following the contract above.
 - Done when: tests cover a correct reference, each error type and an invented paper.
 
-### 3. Stage 1 evaluation (Salah)
+### 3. Stage 1 evaluation (Abderrahmen)
 - Goal: measure how well Stage 1 works.
 - Build: about 200 real references with injected errors (year, authors, altered title, invented
   title). Choose thresholds on one half and report on the other, keeping all
@@ -117,13 +118,13 @@ or the error analysis.
 - Done when: one script writes the per-error metrics, false-alarm rate and abstract coverage to
   `results/`.
 
-### 4. Cleaning, folds and baselines (Stage 2, Abderrahmen)
+### 4. Cleaning, folds and baselines (Stage 2, Salah)
 - Goal: get the scores that the main model has to beat.
 - Build: cleaning; grouped 5-fold splits without the gold set; the three baselines, plus TF-IDF with
   a linear classifier as the fallback model.
 - Done when: a test proves that no paper is in two folds, and all scores are in `results/`.
 
-### 5. Fine-tuned classifier (Stage 2, Abderrahmen)
+### 5. Fine-tuned classifier (Stage 2, Salah)
 - Goal: train the main model and compare it fairly.
 - Build: fine-tuning of a small pretrained model over several seeds, the ablations, and the function
   from the contract.
@@ -139,7 +140,7 @@ or the error analysis.
 - Done when: agreement and gold-set scores are in `results/`, and errors are grouped with examples.
 - Labelling does not depend on steps 1-5, so it should start early.
 
-### 7. Pipeline, demo and report (both; demo by Salah)
+### 7. Pipeline, demo and report (both; demo by Abderrahmen)
 - Goal: deliver the project.
 - Build: `pipeline.py` joining the stages, a small Gradio page, the report and the slides. Prepare a
   cached example so the live demo survives a bad connection.
