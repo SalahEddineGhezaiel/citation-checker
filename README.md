@@ -43,6 +43,7 @@ human-labelled gold set of 100 pairs (`data/splits/gold.json`), which is never u
 | `uv run python scripts/eda.py` | Dataset statistics → `results/eda.json` |
 | `uv run python scripts/select_gold.py` | Gold-set selection → `data/splits/gold.json` |
 | `uv run python scripts/make_folds.py` | Cross-validation folds → `data/splits/folds.json` |
+| `uv run python scripts/make_labelling_sheets.py <member>` | Gold labelling sheet → `data/labels/` (not committed), rules in [LABELLING.md](LABELLING.md) |
 | `uv run --extra model python scripts/baselines.py` | Baseline scores → `results/baselines.json` |
 
 ## Layout
