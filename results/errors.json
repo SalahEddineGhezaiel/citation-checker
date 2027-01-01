@@ -1,0 +1,94 @@
+{
+  "gold_against_human": {
+    "abstract cut at the token limit: False": {
+      "n_pairs": 90,
+      "error_rate": 0.5111
+    },
+    "abstract cut at the token limit: True": {
+      "n_pairs": 9,
+      "error_rate": 0.7778
+    },
+    "all": {
+      "n_pairs": 99,
+      "error_rate": 0.5354
+    },
+    "citation type: BACKGROUND": {
+      "n_pairs": 41,
+      "error_rate": 0.4634
+    },
+    "citation type: EXTENSION": {
+      "n_pairs": 3,
+      "error_rate": 0.0
+    },
+    "citation type: FUTURE_WORK": {
+      "n_pairs": 1,
+      "error_rate": 1.0
+    },
+    "citation type: METHOD": {
+      "n_pairs": 21,
+      "error_rate": 0.5714
+    },
+    "citation type: MOTIVATION": {
+      "n_pairs": 2,
+      "error_rate": 0.0
+    },
+    "citation type: RESULT_COMPARISON": {
+      "n_pairs": 31,
+      "error_rate": 0.6774
+    },
+    "numbers involved: False": {
+      "n_pairs": 70,
+      "error_rate": 0.5
+    },
+    "numbers involved: True": {
+      "n_pairs": 29,
+      "error_rate": 0.6207
+    }
+  },
+  "cross_validation_against_silver": {
+    "abstract cut at the token limit: False": {
+      "n_pairs": 906,
+      "error_rate": 0.4102
+    },
+    "abstract cut at the token limit: True": {
+      "n_pairs": 71,
+      "error_rate": 0.2864
+    },
+    "all": {
+      "n_pairs": 977,
+      "error_rate": 0.4012
+    },
+    "citation type: BACKGROUND": {
+      "n_pairs": 512,
+      "error_rate": 0.4049
+    },
+    "citation type: EXTENSION": {
+      "n_pairs": 13,
+      "error_rate": 0.4615
+    },
+    "citation type: FUTURE_WORK": {
+      "n_pairs": 10,
+      "error_rate": 0.4333
+    },
+    "citation type: METHOD": {
+      "n_pairs": 226,
+      "error_rate": 0.4631
+    },
+    "citation type: MOTIVATION": {
+      "n_pairs": 19,
+      "error_rate": 0.4561
+    },
+    "citation type: RESULT_COMPARISON": {
+      "n_pairs": 197,
+      "error_rate": 0.3096
+    },
+    "numbers involved: False": {
+      "n_pairs": 717,
+      "error_rate": 0.4161
+    },
+    "numbers involved: True": {
+      "n_pairs": 260,
+      "error_rate": 0.3603
+    }
+  }
+}

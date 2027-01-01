@@ -1,0 +1,167 @@
+{
+  "n_pairs": 339,
+  "n_sources": 250,
+  "expert_labels": {
+    "NO_EVIDENCE": 130,
+    "SUPPORT": 138,
+    "CONTRADICT": 71
+  },
+  "bootstrap": {
+    "seed": 0,
+    "resamples": 10000,
+    "unit": "source sentence",
+    "interval": "95% percentile"
+  },
+  "two_labels": {
+    "final_model": {
+      "macro_f1": 0.7493,
+      "ci95": [
+        0.7008,
+        0.7959
+      ],
+      "f1_per_class": {
+        "SUPPORTED": 0.7108,
+        "NOT_SUPPORTED": 0.7877
+      },
+      "confusion": [
+        [
+          102,
+          36
+        ],
+        [
+          47,
+          154
+        ]
+      ],
+      "minus_tfidf": {
+        "difference": 0.1018,
+        "ci95": [
+          0.0399,
+          0.165
+        ]
+      }
+    },
+    "majority": {
+      "macro_f1": 0.3722,
+      "ci95": [
+        0.3472,
+        0.395
+      ],
+      "f1_per_class": {
+        "SUPPORTED": 0.0,
+        "NOT_SUPPORTED": 0.7444
+      },
+      "confusion": [
+        [
+          0,
+          138
+        ],
+        [
+          0,
+          201
+        ]
+      ],
+      "minus_tfidf": {
+        "difference": -0.2753,
+        "ci95": [
+          -0.3315,
+          -0.2164
+        ]
+      }
+    },
+    "lexical_similarity": {
+      "macro_f1": 0.6398,
+      "ci95": [
+        0.5818,
+        0.6944
+      ],
+      "f1_per_class": {
+        "SUPPORTED": 0.5825,
+        "NOT_SUPPORTED": 0.6972
+      },
+      "confusion": [
+        [
+          83,
+          55
+        ],
+        [
+          64,
+          137
+        ]
+      ],
+      "minus_tfidf": {
+        "difference": -0.0077,
+        "ci95": [
+          -0.0508,
+          0.0346
+        ]
+      }
+    },
+    "nli_not_fine_tuned": {
+      "macro_f1": 0.736,
+      "ci95": [
+        0.6785,
+        0.7886
+      ],
+      "f1_per_class": {
+        "SUPPORTED": 0.6768,
+        "NOT_SUPPORTED": 0.7952
+      },
+      "confusion": [
+        [
+          89,
+          49
+        ],
+        [
+          36,
+          165
+        ]
+      ],
+      "minus_tfidf": {
+        "difference": 0.0885,
+        "ci95": [
+          0.0121,
+          0.1611
+        ]
+      }
+    },
+    "tfidf": {
+      "macro_f1": 0.6475,
+      "ci95": [
+        0.5965,
+        0.6947
+      ],
+      "f1_per_class": {
+        "SUPPORTED": 0.6246,
+        "NOT_SUPPORTED": 0.6704
+      },
+      "confusion": [
+        [
+          99,
+          39
+        ],
+        [
+          80,
+          121
+        ]
+      ]
+    }
+  },
+  "final_model_answers": {
+    "SUPPORT": {
+      "PARTIALLY_SUPPORTED": 33,
+      "UNSUPPORTED": 3,
+      "SUPPORTED": 102
+    },
+    "CONTRADICT": {
+      "SUPPORTED": 30,
+      "PARTIALLY_SUPPORTED": 22,
+      "UNSUPPORTED": 19
+    },
+    "NO_EVIDENCE": {
+      "UNSUPPORTED": 38,
+      "PARTIALLY_SUPPORTED": 75,
+      "SUPPORTED": 17
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "model_seed": 0,
+  "folds_seed": 0,
+  "swap_seed": 0,
+  "bootstrap": {
+    "seed": 0,
+    "resamples": 10000,
+    "unit": "citing paper",
+    "interval": "95% percentile"
+  },
+  "check_against_saved_runs": {
+    "n_pairs": 977,
+    "different_predictions": 4,
+    "different_per_fold": [
+      0,
+      2,
+      0,
+      2,
+      0
+    ]
+  },
+  "real": {
+    "n_pairs": 977,
+    "answers": {
+      "SUPPORTED": 226,
+      "PARTIALLY_SUPPORTED": 537,
+      "UNSUPPORTED": 214
+    },
+    "share_unsupported": 0.219,
+    "ci95": [
+      0.1853,
+      0.2568
+    ]
+  },
+  "easy": {
+    "n_pairs": 977,
+    "answers": {
+      "SUPPORTED": 17,
+      "PARTIALLY_SUPPORTED": 355,
+      "UNSUPPORTED": 605
+    },
+    "share_unsupported": 0.6192,
+    "ci95": [
+      0.5795,
+      0.6558
+    ]
+  },
+  "hard": {
+    "n_pairs": 926,
+    "answers": {
+      "SUPPORTED": 24,
+      "PARTIALLY_SUPPORTED": 508,
+      "UNSUPPORTED": 394
+    },
+    "share_unsupported": 0.4255,
+    "ci95": [
+      0.3859,
+      0.4637
+    ]
+  },
+  "real_on_the_rows_of_hard": {
+    "n_pairs": 926,
+    "answers": {
+      "SUPPORTED": 219,
+      "PARTIALLY_SUPPORTED": 505,
+      "UNSUPPORTED": 202
+    },
+    "share_unsupported": 0.2181,
+    "ci95": [
+      0.1826,
+      0.2583
+    ]
+  }
+}

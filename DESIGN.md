@@ -76,6 +76,7 @@ a label and an evidence sentence. Agree with the other member before changing th
 | SciFact as an extra test set, never for training | Checks the model on expert labels from another source |
 | Each member labels all 70 rows before any discussion; first answers are locked | Agreement is measured on independent answers, and later changes can be counted |
 | Shared rows we disagree on are discussed; if that fails, the less supported label wins | Same rule as for one hesitating member |
+| Errors are grouped by citation type, numbers and abstract length, not by a hand-labelled cause | No time to label 53 causes; the groups come from a script, and the report adds a few examples |
 | "Supported vs. not": partially supported counts as not | The tool flags everything that is not fully supported |
 | MIT licence for the code | Lets others reuse it; does not cover the dataset |
 
@@ -141,7 +142,9 @@ or the error analysis.
 - The final model is scored on the gold set once, after all choices are made.
 - Rule fixed in advance: if Cohen's kappa for 3 classes is below 0.60, the main result is supported
   vs. not. The 3-class scores are still reported.
-- Done when: agreement and gold-set scores are in `results/`, and errors are grouped with examples.
+- Error analysis: error rates by citation type, by whether numbers are involved, and by whether the
+  abstract is too long for the model (cut at 512 tokens), with a few paraphrased examples in the report.
+- Done when: agreement, gold-set scores and error rates per group are in `results/`.
 - Labelling does not depend on steps 1-5, so it should start early.
 
 ### 7. Pipeline, demo and report (both; demo by Abderrahmen)

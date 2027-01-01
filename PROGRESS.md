@@ -29,12 +29,21 @@ Deadline: 2027-01-04, submission and defence on the same day. Day-by-day targets
 - After changing the training code, delete `results/finetuned_predictions.json`: saved runs do not
   notice code changes.
 - The final model has not been run on the gold set. That happens once, in step 6.
-- Step 6, in progress. All scripts are written and tested. Both members labelled their 70 rows, and the
-  first answers are locked in `data/labels/first_answers.json`.
-- Agreement on the 40 shared rows: Cohen's kappa 0.370 (95% interval 0.152-0.564) for 3 classes, 0.415
-  (0.102-0.670) for supported vs. not. 3 classes are below 0.60, so supported vs. not is the main result.
-- Next: discuss the 17 disagreements, then `freeze_gold.py`, then `score_gold.py` once. The
-  wrong-reference and SciFact tests are written but not run yet (they need the GPU).
+- Done: step 6, except the examples of errors, which go in the report. The gold set was scored once
+  (`results/gold.json`): do not change the model, the labels or the settings any more.
+- Agreement on the 40 shared rows (first answers): Cohen's kappa 0.370 (95% interval 0.152-0.564) for 3
+  classes, 0.415 (0.102-0.670) for supported vs. not. 3 classes are below 0.60, so supported vs. not is
+  the main result. All 17 disagreements were settled by discussion.
+- Gold set, 99 pairs, macro-F1 for supported vs. not: final model 0.696 (0.566-0.802), TF-IDF 0.585,
+  difference 0.112 (-0.022 to 0.234), so the gain is not clear. GPT labels: 0.813 on 96 pairs.
+- Gold set, 3 classes: final model 0.473 (0.366-0.573), below lexical similarity (0.490).
+- Wrong references labelled unsupported: 61.9% (unrelated paper), 42.5% (same citing paper), against
+  21.9% for real ones. The retrained models differ from the saved runs on 4 of 977 predictions.
+- SciFact, 339 pairs: final model 0.749 (0.701-0.796), TF-IDF 0.648, NLI without fine-tuning 0.736.
+  The model calls 30 of the 71 contradicted claims supported.
+- Errors: 53 of 99 gold pairs (3 classes). Rates per group are in `results/errors.json`; gold and
+  cross-validation disagree on which groups are harder, so they show no clear pattern.
+- Next: step 7, and a pull request from `stage2` to `main` that Abderrahmen reviews.
 
 ## Both
 
