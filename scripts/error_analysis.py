@@ -1,34 +1,23 @@
-"""Error analysis of the main model. Run it after scripts/score_gold.py, in two steps.
+"""Error analysis of the main model. Run it after scripts/score_gold.py.
 
-1. Without options: writes the error rate per kind of citation to results/errors.json, and a sheet
-   with every gold error to data/labels/errors.xlsx (dataset text, not committed).
-2. Fill in the main cause of each error, then run with --causes: writes results/error_causes.json.
+Writes the error rate per kind of citation to results/errors.json, and a sheet with every gold error
+to data/labels/errors.xlsx (dataset text, not committed), to pick the examples for the report.
 Needs the optional install: uv sync --extra model
 """
 
 import argparse
 import json
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 
 from finetune import CONFIGURATIONS, over_limit
 
 from citecheck.clean import clean
 from citecheck.data import DEFAULT_PATH, Example, load
-from citecheck.labelling import read_table, row_texts, write_table
+from citecheck.labelling import row_texts, write_table
 from citecheck.splits import load_training_data
 
-CAUSES = [  # no commas: Excel splits the dropdown list there
-    "same topic but claim absent",
-    "detail or number missing",
-    "claim stronger than abstract",
-    "several papers cited",
-    "damaged text",
-    "human label debatable",
-    "other",
-]
 COLUMNS = {"id": 7, "sentence": 60, "title": 30, "abstract": 120, "human": 24, "model": 24}
-COLUMNS |= {"cause": 30, "comment": 30}
 
 
 def error_rates(examples: list[Example], wrong: list[float], cut: list[bool]) -> dict:
@@ -62,7 +51,6 @@ def main() -> None:
     parser.add_argument("--splits", type=Path, default=Path("data/splits"))
     parser.add_argument("--labels", type=Path, default=Path("data/labels"))
     parser.add_argument("--results", type=Path, default=Path("results"))
-    parser.add_argument("--causes", action="store_true", help="count the causes in the sheet")
     args = parser.parse_args()
 
     def read(path: Path):
@@ -74,32 +62,24 @@ def main() -> None:
     errors = [i for i in model if model[i] != human[i]]
     sheet = args.labels / "errors.xlsx"
 
-    if args.causes:
-        causes, _ = read_table(sheet, errors, "cause", CAUSES)
-        report = {"counts": Counter(causes.values()), "cause_of_row": causes}
-        name = "error_causes.json"
-    else:
-        if sheet.exists():
-            parser.error(f"{sheet} already exists and may be filled; it was not changed")
-        examples = {e.id: e for e in load(args.data)}
-        training, _, _ = load_training_data(args.data, args.splits)
-        runs = read(args.results / "finetuned_predictions.json")
-        gold = [examples[i] for i in model]
+    if sheet.exists():
+        parser.error(f"{sheet} already exists; it was not changed")
+    examples = {e.id: e for e in load(args.data)}
+    training, _, _ = load_training_data(args.data, args.splits)
+    runs = read(args.results / "finetuned_predictions.json")
+    gold = [examples[i] for i in model]
 
-        def rates(rows: list[Example], wrong: list[float]) -> dict:
-            cut = over_limit([(clean(e.citation_text), e.reference.abstract) for e in rows])
-            return error_rates(rows, wrong, cut)
+    def rates(rows: list[Example], wrong: list[float]) -> dict:
+        cut = over_limit([(clean(e.citation_text), e.reference.abstract) for e in rows])
+        return error_rates(rows, wrong, cut)
 
-        report = {
-            "gold_against_human": rates(gold, [float(e.id in errors) for e in gold]),
-            "cross_validation_against_silver": rates(
-                training, cross_validation_errors(training, runs)
-            ),
-        }
-        rows = [[i, *row_texts(examples[i]), human[i], model[i]] for i in errors]
-        write_table(sheet, COLUMNS, rows, "cause", CAUSES)
-        name = "errors.json"
-    (args.results / name).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    report = {
+        "gold_against_human": rates(gold, [float(e.id in errors) for e in gold]),
+        "cross_validation_against_silver": rates(training, cross_validation_errors(training, runs)),
+    }
+    rows = [[i, *row_texts(examples[i]), human[i], model[i]] for i in errors]
+    write_table(sheet, COLUMNS, rows)
+    (args.results / "errors.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 

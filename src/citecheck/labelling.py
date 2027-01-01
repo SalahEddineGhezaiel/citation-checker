@@ -35,7 +35,7 @@ def assign(ids: list[int], members: list[str], n_shared: int = 40, seed: int = 0
 def write_sheet(path: Path, shared: list[Example], own: list[Example]) -> None:
     rows = [[e.id, "shared", *row_texts(e)] for e in shared]
     rows += [[e.id, "own", *row_texts(e)] for e in own]
-    write_table(path, COLUMNS, rows, "label", CHOICES)
+    write_table(path, COLUMNS, rows, CHOICES)
 
 
 def row_texts(e: Example) -> list[str]:
@@ -44,8 +44,8 @@ def row_texts(e: Example) -> list[str]:
     return [" ".join(ILLEGAL_CHARACTERS_RE.sub("", t).split()) for t in texts]
 
 
-def write_table(path: Path, columns: dict, rows: list[list], choice: str, choices: list) -> None:
-    """An Excel sheet with a dropdown of `choices` in the column named `choice`."""
+def write_table(path: Path, columns: dict, rows: list[list], choices: list | None = None) -> None:
+    """An Excel sheet. With `choices`, the label column is a dropdown of them."""
     book = Workbook()
     sheet = book.active
     sheet.append(list(columns))
@@ -63,11 +63,12 @@ def write_table(path: Path, columns: dict, rows: list[list], choice: str, choice
         cell.font = Font(bold=True)
         sheet.column_dimensions[cell.column_letter].width = width
     sheet.freeze_panes = "A2"
-    dropdown = DataValidation(type="list", formula1=f'"{",".join(choices)}"', allow_blank=True)
-    dropdown.showErrorMessage = True  # refuse a misspelt label
-    letter = sheet.cell(1, list(columns).index(choice) + 1).column_letter
-    dropdown.add(f"{letter}2:{letter}{sheet.max_row}")
-    sheet.add_data_validation(dropdown)
+    if choices:
+        dropdown = DataValidation(type="list", formula1=f'"{",".join(choices)}"', allow_blank=True)
+        dropdown.showErrorMessage = True  # refuse a misspelt label
+        letter = sheet.cell(1, list(columns).index("label") + 1).column_letter
+        dropdown.add(f"{letter}2:{letter}{sheet.max_row}")
+        sheet.add_data_validation(dropdown)
     path.parent.mkdir(parents=True, exist_ok=True)
     book.save(path)
 

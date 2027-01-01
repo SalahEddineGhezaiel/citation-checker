@@ -13,15 +13,15 @@ from scripts import agreement, error_analysis, freeze_gold, make_labelling_sheet
 S, P, U, X = "SUPPORTED", "PARTIALLY_SUPPORTED", "UNSUPPORTED", "CANNOT_JUDGE"
 
 
-def fill(path, answers, column="label", comments=None):
-    """Write answers (row id -> value) into a sheet, like a member does in Excel."""
+def fill(path, answers, comments=None):
+    """Write labels (row id -> label) into a sheet, like a member does in Excel."""
     book = load_workbook(path)
     sheet = book.active
     header = [cell.value for cell in sheet[1]]
     for row in sheet.iter_rows(min_row=2):
         row_id = row[0].value
         if row_id in answers:
-            row[header.index(column)].value = answers[row_id]
+            row[header.index("label")].value = answers[row_id]
         if row_id in (comments or {}):
             row[header.index("comment")].value = comments[row_id]
     book.save(path)
@@ -165,16 +165,9 @@ def test_gold_is_scored_once_then_its_errors_are_counted(project, monkeypatch):
     project(error_analysis)
     rates = read(project, "results/errors.json")["gold_against_human"]
     assert rates["all"] == {"n_pairs": 99, "error_rate": round(1 / 99, 4)}
-    with pytest.raises(SystemExit):  # the sheet may be filled by now
+    sheet = load_workbook(project.folder / "labels/errors.xlsx").active
+    header, error = sheet.iter_rows(values_only=True)  # one error, so one row
+    assert header == tuple(error_analysis.COLUMNS)
+    assert (error[0], *error[-2:]) == (int(wrong), final[wrong], predicted[0])
+    with pytest.raises(SystemExit):  # an existing sheet is never overwritten
         project(error_analysis)
-    fill(project.folder / "labels/errors.xlsx", {int(wrong): "other"}, column="cause")
-    project(error_analysis, "--causes")
-    assert read(project, "results/error_causes.json") == {
-        "counts": {"other": 1},
-        "cause_of_row": {wrong: "other"},
-    }
-
-
-def test_causes_fit_in_an_excel_dropdown():
-    assert not any("," in cause for cause in error_analysis.CAUSES)
-    assert len(",".join(error_analysis.CAUSES)) <= 253  # Excel allows 255 with the two quotes

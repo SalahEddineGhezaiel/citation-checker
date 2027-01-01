@@ -56,7 +56,7 @@ human-labelled gold set of 100 pairs (`data/splits/gold.json`), which is never u
 | `uv run python scripts/agreement.py` | Locks the first answers, agreement → `results/agreement.json` |
 | `uv run python scripts/freeze_gold.py` | Final gold labels → `data/labels/gold_labels.json`, counts → `results/gold_labelling.json` |
 | `uv run --extra model python scripts/score_gold.py` | Gold-set scores, once → `results/gold.json`, `results/gold_predictions.json` |
-| `uv run --extra model python scripts/error_analysis.py` | Error rates → `results/errors.json`, sheet to fill → `data/labels/errors.xlsx`; then with `--causes` → `results/error_causes.json` |
+| `uv run --extra model python scripts/error_analysis.py` | Error rates → `results/errors.json`, sheet of the gold errors → `data/labels/errors.xlsx` (not committed) |
 
 ## Layout
 
