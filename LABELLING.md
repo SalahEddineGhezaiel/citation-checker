@@ -4,9 +4,10 @@ Question for every row: **does the abstract support what the sentence says about
 
 ## Before you start
 
-- Work alone. Do not discuss rows, or look at the other member's sheet, until both have finished the
-  40 shared rows.
+- Work alone. Do not discuss rows, or look at the other member's sheet, until both have labelled all
+  70 rows and the first answers are locked (step 4).
 - Never look up a row in the dataset file: it contains the GPT labels.
+- Do not open `data/splits/gold.json`: it shows how often GPT used each label in the gold set.
 - Do not ask an AI tool for a label. The gold set measures human judgement.
 - Do not change these rules alone. If one is unclear, write it in the comment column and go on.
 
@@ -72,10 +73,28 @@ those who slept longer."*
 
 1. Create your sheet, on the `stage2` branch and with the dataset in `data/raw/`:
    `uv run python scripts/make_labelling_sheets.py salah` (or `abderrahmen`).
-2. Label the rows with part `shared` (the first 40). Save the file in `data/labels/`.
-3. Stop until both have finished. We compute the agreement (Cohen's kappa) on these first answers, so
-   do not change them afterwards.
-4. Discuss the disagreements and clarify the rules if needed.
-5. Label your 30 rows with part `own`.
+2. Label all 70 rows in one go: the 40 with part `shared`, then your 30 with part `own`.
+3. When both have finished, put both filled sheets in `data/labels/`.
+4. Run `uv run python scripts/agreement.py`. It locks the first answers of all 70 rows in
+   `data/labels/first_answers.json` and computes the agreement (Cohen's kappa) on the 40 shared rows.
+   Commit that file before any discussion. Do not change your shared rows afterwards.
+5. Discuss the disagreements as described below, and clarify the rules if needed.
+6. If a rule was clarified, recheck only the own rows it affects and correct them in your own sheet.
+   Write why in the comment. The next script counts how many labels changed.
+7. Run `uv run python scripts/freeze_gold.py`. It writes the final labels to
+   `data/labels/gold_labels.json`. Commit that file before the model is scored on it.
+
+## Final label of a shared row
+
+If both first answers are the same, that is the final label. The other rows are in
+`data/labels/disagreements.xlsx`, which step 4 creates without labels. For each one:
+
+1. Use only the sentence, the title, the abstract and these rules. No GPT label, model prediction or
+   AI tool.
+2. Each member shows the words in the abstract behind their label. If you now agree, write that label.
+3. If you still disagree, write the less supported of the two first answers, and `tie rule` in the
+   comment. If one of you still says `CANNOT_JUDGE`, write that, also with `tie rule`.
+
+The report says how many rows were settled by discussion and how many by the tie rule.
 
 The sheets contain dataset text, so they stay out of git. Only row ids and labels are committed.

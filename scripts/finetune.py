@@ -16,12 +16,11 @@ import numpy as np
 from citecheck.baselines import MAX_TOKENS, NLI_MODEL, NLI_REVISION
 from citecheck.clean import clean
 from citecheck.data import DEFAULT_PATH, Example
-from citecheck.evaluate import draw_papers, interval, pooled_macro_f1, summarise
+from citecheck.evaluate import BOOTSTRAP, draw_papers, interval, pooled_macro_f1, summarise
 from citecheck.model import TRAINING, predict, train
 from citecheck.splits import load_training_data
 
 SEEDS = [0, 1, 2]
-BOOTSTRAP = {"seed": 0, "resamples": 10000}
 CONFIGURATIONS = {
     "fine_tuned": {"sentence": "cleaned", "evidence": "abstract"},  # the main model comes first
     "fine_tuned_snippets": {"sentence": "cleaned", "evidence": "snippets"},
@@ -81,14 +80,14 @@ def trial(pairs: list, labels: list[str], fold: np.ndarray) -> None:
     print("mean training loss per epoch:", losses)
 
 
-def share_over_limit(pairs: list[tuple[str, str]]) -> float:
-    """Share of inputs, sentence and evidence together, that are longer than MAX_TOKENS."""
+def over_limit(pairs: list[tuple[str, str]]) -> np.ndarray:
+    """Which inputs, sentence and evidence together, are longer than MAX_TOKENS."""
     from transformers import AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(NLI_MODEL, revision=NLI_REVISION)
     sentences, evidence = zip(*pairs, strict=True)
     lengths = [len(ids) for ids in tokenizer(list(evidence), list(sentences))["input_ids"]]
-    return round(float(np.mean(np.array(lengths) > MAX_TOKENS)), 4)
+    return np.array(lengths) > MAX_TOKENS
 
 
 def main() -> None:
@@ -170,7 +169,9 @@ def main() -> None:
         "training": TRAINING,
         "configurations": CONFIGURATIONS,
         "max_tokens": MAX_TOKENS,
-        "share_of_inputs_over_max_tokens": {n: share_over_limit(p) for n, p in pairs.items()},
+        "share_of_inputs_over_max_tokens": {
+            name: round(float(over_limit(p).mean()), 4) for name, p in pairs.items()
+        },
         "bootstrap": BOOTSTRAP | {"unit": "citing paper", "interval": "95% percentile"},
         "pooled_macro_f1": {
             name: {

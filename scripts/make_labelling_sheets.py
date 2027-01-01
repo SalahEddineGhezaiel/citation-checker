@@ -8,9 +8,7 @@ import json
 from pathlib import Path
 
 from citecheck.data import DEFAULT_PATH, load
-from citecheck.labelling import assign, write_sheet
-
-MEMBERS = ["abderrahmen", "salah"]
+from citecheck.labelling import MEMBERS, assign, write_sheet
 
 
 def main() -> None:

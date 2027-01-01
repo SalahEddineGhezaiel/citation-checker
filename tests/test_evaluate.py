@@ -1,8 +1,18 @@
 import numpy as np
 import pytest
-from sklearn.metrics import f1_score
+from sklearn.metrics import cohen_kappa_score, f1_score
 
-from citecheck.evaluate import LABELS, draw_papers, macro_f1, pooled_macro_f1
+from citecheck.evaluate import (
+    LABELS,
+    TWO_LABELS,
+    cohen_kappa,
+    confusion_per_paper,
+    draw_papers,
+    macro_f1,
+    pooled_macro_f1,
+    score_models,
+    two_labels,
+)
 
 S, P, U = LABELS
 PAPERS = ["a", "a", "b", "c", "c", "c"]
@@ -38,3 +48,19 @@ def test_draws_are_repeatable_and_keep_the_number_of_papers():
 
 def test_a_label_that_never_appears_scores_zero():
     assert macro_f1(np.diag([5, 5, 0])) == pytest.approx(2 / 3)
+
+
+def test_kappa_is_the_same_as_in_sklearn():
+    confusion = confusion_per_paper(PAPERS, TRUTH, RUN_1).sum(axis=0)
+    assert cohen_kappa(confusion) == pytest.approx(cohen_kappa_score(TRUTH, RUN_1))
+    assert np.isnan(cohen_kappa(np.diag([6, 0, 0])))  # one single label: kappa is undefined
+
+
+def test_scores_with_two_labels_and_the_difference_from_tfidf():
+    truth, run = two_labels(TRUTH), two_labels(RUN_1)
+    report = score_models(PAPERS, truth, {"model": run, "tfidf": two_labels(RUN_2)}, TWO_LABELS)
+    expected = f1_score(truth, run, average="macro")
+    assert report["model"]["macro_f1"] == round(expected, 4)
+    assert report["model"]["confusion"] == [[2, 0], [1, 3]]
+    difference = report["model"]["macro_f1"] - report["tfidf"]["macro_f1"]
+    assert report["model"]["minus_tfidf"]["difference"] == pytest.approx(difference)

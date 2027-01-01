@@ -19,7 +19,6 @@ Deadline: 2027-01-04, submission and defence on the same day. Day-by-day targets
 - Cleaning limits: short words keep their number ("data19"), and most broken words that could be a
   compound stay split ("spec- troscopy"). Abstracts are not cleaned.
 - Done: gold labelling rules (`LABELLING.md`) and the script that makes one sheet per member.
-- Next: both members label the 40 shared rows on their own, then agreement is computed.
 - Done: step 5. Fine-tuned model, 5 folds x 3 seeds, in `results/finetuned.json`. Pooled macro-F1
   0.592 (95% interval 0.559-0.623), TF-IDF 0.489, difference 0.103 (0.064-0.142).
 - Ablations: abstracts beat snippets by 0.049 (0.013-0.083). Cleaning gives no clear gain: 0.008
@@ -30,6 +29,12 @@ Deadline: 2027-01-04, submission and defence on the same day. Day-by-day targets
 - After changing the training code, delete `results/finetuned_predictions.json`: saved runs do not
   notice code changes.
 - The final model has not been run on the gold set. That happens once, in step 6.
+- Step 6, in progress. All scripts are written and tested. Both members labelled their 70 rows, and the
+  first answers are locked in `data/labels/first_answers.json`.
+- Agreement on the 40 shared rows: Cohen's kappa 0.370 (95% interval 0.152-0.564) for 3 classes, 0.415
+  (0.102-0.670) for supported vs. not. 3 classes are below 0.60, so supported vs. not is the main result.
+- Next: discuss the 17 disagreements, then `freeze_gold.py`, then `score_gold.py` once. The
+  wrong-reference and SciFact tests are written but not run yet (they need the GPU).
 
 ## Both
 

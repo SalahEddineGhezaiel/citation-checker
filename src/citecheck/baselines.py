@@ -57,6 +57,24 @@ def predict_sparse(train_x, train_labels: list[str], test_x) -> list[str]:
     return list(model.fit(train_x, train_labels).predict(test_x))
 
 
+def predict_all(
+    train: list[tuple[str, str]],
+    train_labels: list[str],
+    test: list[tuple[str, str]],
+    nli_train,
+    nli_test,
+) -> dict[str, list[str]]:
+    """Predictions of every baseline. `nli_train` and `nli_test` are nli_scores of the pairs."""
+    (words_train, cos_train), (words_test, cos_test) = tfidf_features(train, test)
+    predictions = {
+        "majority": majority(train_labels, len(test)),
+        "lexical_similarity": predict_dense(cos_train, train_labels, cos_test),
+        "nli_not_fine_tuned": predict_dense(nli_train, train_labels, nli_test),
+        "tfidf": predict_sparse(words_train, train_labels, words_test),
+    }
+    return {name: [str(label) for label in labels] for name, labels in predictions.items()}
+
+
 def load_pretrained(name: str, revision: str | None = None):
     """Model (on the GPU if there is one, ready for prediction) and tokenizer."""
     # Must be set before the import: stops transformers from downloading and running extra GPU code

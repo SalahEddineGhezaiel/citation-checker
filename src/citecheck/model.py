@@ -16,9 +16,12 @@ from citecheck.baselines import (
     encode,
     load_pretrained,
     model_scores,
+    nli_scores,
     pair_features,
+    predict_all,
 )
 from citecheck.clean import clean
+from citecheck.data import Example
 
 # Fixed before any result was seen, never tuned.
 TRAINING = {
@@ -118,6 +121,17 @@ def load_classifier(folder: Path = FINAL_MODEL):
         return lambda pairs: classifier.predict(pair_features(vectorizer, pairs)[0]).tolist()
     model, tokenizer = load_pretrained(str(folder))
     return lambda pairs: predict(model, tokenizer, pairs)
+
+
+def predict_new_data(
+    training: list[Example], pairs: list[tuple[str, str]], folder: Path = FINAL_MODEL
+) -> dict[str, list[str]]:
+    """Predictions of the final model and of the baselines, all trained on every training pair."""
+    train_pairs = [(clean(e.citation_text), e.reference.abstract) for e in training]
+    nli = nli_scores(train_pairs + pairs)
+    n = len(train_pairs)
+    baselines = predict_all(train_pairs, [e.label for e in training], pairs, nli[:n], nli[n:])
+    return {"final_model": load_classifier(folder)(pairs)} | baselines
 
 
 def evidence_sentence(sentence: str, abstract: str) -> str:

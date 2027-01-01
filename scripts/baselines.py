@@ -35,19 +35,13 @@ def main() -> None:
     for k in range(fold.max() + 1):
         train, test = np.flatnonzero(fold != k), np.flatnonzero(fold == k)
         y_train, y_test = [labels[i] for i in train], [labels[i] for i in test]
-        (words_train, cos_train), (words_test, cos_test) = baselines.tfidf_features(
-            [pairs[i] for i in train], [pairs[i] for i in test]
+        predictions = baselines.predict_all(
+            [pairs[i] for i in train], y_train, [pairs[i] for i in test], nli[train], nli[test]
         )
-        predictions = {
-            "majority": baselines.majority(y_train, len(test)),
-            "lexical_similarity": baselines.predict_dense(cos_train, y_train, cos_test),
-            "nli_not_fine_tuned": baselines.predict_dense(nli[train], y_train, nli[test]),
-            "tfidf": baselines.predict_sparse(words_train, y_train, words_test),
-        }
         for name, predicted in predictions.items():
             results[name].append((y_test, predicted))
             for i, label in zip(test, predicted, strict=True):
-                saved[name][i] = str(label)
+                saved[name][i] = label
 
     report = {
         "n_pairs": len(examples),
