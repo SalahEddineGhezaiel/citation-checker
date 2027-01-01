@@ -9,6 +9,7 @@ __pycache__/
 data/raw/
 data/labels/*.xlsx
 data/cache/
+models/
 
 # Editors / OS
 .vscode/

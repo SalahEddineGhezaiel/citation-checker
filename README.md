@@ -44,7 +44,9 @@ human-labelled gold set of 100 pairs (`data/splits/gold.json`), which is never u
 | `uv run python scripts/select_gold.py` | Gold-set selection → `data/splits/gold.json` |
 | `uv run python scripts/make_folds.py` | Cross-validation folds → `data/splits/folds.json` |
 | `uv run python scripts/make_labelling_sheets.py <member>` | Gold labelling sheet → `data/labels/` (not committed), rules in [LABELLING.md](LABELLING.md) |
-| `uv run --extra model python scripts/baselines.py` | Baseline scores → `results/baselines.json` |
+| `uv run --extra model python scripts/baselines.py` | Baseline scores and predictions → `results/baselines.json`, `results/baselines_predictions.json` |
+| `uv run --extra model python scripts/finetune.py` | Fine-tuned scores and ablations → `results/finetuned.json`, predictions → `results/finetuned_predictions.json`. With the committed predictions and the same package versions it only recomputes the scores; from zero it takes about 2.5 hours on a 4 GB GPU |
+| `uv run --extra model python scripts/train_final.py` | Final model for `check_support` → `models/final/` (not committed) |
 
 ## Layout
 

@@ -18,6 +18,7 @@ from sklearn.preprocessing import StandardScaler
 LOGISTIC_REGRESSION = {"C": 1.0, "class_weight": "balanced", "max_iter": 1000}
 NLI_MODEL = "cross-encoder/nli-deberta-v3-small"
 NLI_REVISION = "fa2804872c3b4bd748f38c0185cc85775361e735"
+MAX_TOKENS = 512  # sentence and abstract together
 
 
 def majority(train_labels: list[str], n_test: int) -> list[str]:
@@ -25,17 +26,23 @@ def majority(train_labels: list[str], n_test: int) -> list[str]:
     return list(model.predict([[0]] * n_test))
 
 
+def pair_features(vectorizer: TfidfVectorizer, pairs: list[tuple[str, str]]):
+    """Word features of (sentence, abstract) with the cosine between them, and the cosine alone."""
+    sentences = vectorizer.transform([sentence for sentence, _ in pairs])
+    abstracts = vectorizer.transform([abstract for _, abstract in pairs])
+    # TF-IDF rows have length 1, so their dot product is the cosine
+    cosine = np.asarray(sentences.multiply(abstracts).sum(axis=1)).reshape(-1, 1)
+    return hstack([sentences, abstracts, csr_matrix(cosine)]).tocsr(), cosine
+
+
+def fit_vectorizer(train: list[tuple[str, str]]) -> TfidfVectorizer:
+    return TfidfVectorizer().fit([text for pair in train for text in pair])
+
+
 def tfidf_features(train: list[tuple[str, str]], test: list[tuple[str, str]]):
-    """For train and test: word features of (sentence, abstract), and the cosine between them."""
-    vectorizer = TfidfVectorizer().fit([text for pair in train for text in pair])
-    result = []
-    for pairs in (train, test):
-        sentences = vectorizer.transform([sentence for sentence, _ in pairs])
-        abstracts = vectorizer.transform([abstract for _, abstract in pairs])
-        # TF-IDF rows have length 1, so their dot product is the cosine
-        cosine = np.asarray(sentences.multiply(abstracts).sum(axis=1)).reshape(-1, 1)
-        result.append((hstack([sentences, abstracts, csr_matrix(cosine)]).tocsr(), cosine))
-    return result
+    """pair_features for train and test, with the vocabulary of the training pairs only."""
+    vectorizer = fit_vectorizer(train)
+    return [pair_features(vectorizer, pairs) for pairs in (train, test)]
 
 
 def predict_dense(train_x, train_labels: list[str], test_x) -> list[str]:
@@ -50,31 +57,43 @@ def predict_sparse(train_x, train_labels: list[str], test_x) -> list[str]:
     return list(model.fit(train_x, train_labels).predict(test_x))
 
 
-def nli_scores(pairs: list[tuple[str, str]], batch_size: int = 16) -> np.ndarray:
-    """Contradiction, entailment and neutral scores (logits) of the frozen NLI model.
-
-    The abstract is the premise and the sentence is the hypothesis. Nothing is trained here.
-    """
+def load_pretrained(name: str, revision: str | None = None):
+    """Model (on the GPU if there is one, ready for prediction) and tokenizer."""
     # Must be set before the import: stops transformers from downloading and running extra GPU code
     os.environ["USE_HUB_KERNELS"] = "NO"
-    import torch  # optional install, only this baseline needs it
+    import torch  # optional install, only the neural models need it
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    tokenizer = AutoTokenizer.from_pretrained(NLI_MODEL, revision=NLI_REVISION)
-    model = AutoModelForSequenceClassification.from_pretrained(NLI_MODEL, revision=NLI_REVISION)
-    model = model.float().to(device).eval()
+    tokenizer = AutoTokenizer.from_pretrained(name, revision=revision)
+    model = AutoModelForSequenceClassification.from_pretrained(name, revision=revision)
+    return model.float().to("cuda" if torch.cuda.is_available() else "cpu").eval(), tokenizer
+
+
+def encode(tokenizer, pairs: list[tuple[str, str]]):
+    """Model input. The abstract is the premise and the sentence is the hypothesis."""
+    sentences, abstracts = zip(*pairs, strict=True)
+    return tokenizer(
+        list(abstracts),
+        list(sentences),
+        truncation="only_first",  # a long abstract is cut, the sentence never is
+        max_length=MAX_TOKENS,
+        padding=True,
+        return_tensors="pt",
+    )
+
+
+def model_scores(model, tokenizer, pairs: list[tuple[str, str]], batch_size: int = 16):
+    """The model's three scores (logits) for each pair."""
+    import torch
+
     scores = []
     for start in range(0, len(pairs), batch_size):
-        sentences, abstracts = zip(*pairs[start : start + batch_size], strict=True)
-        batch = tokenizer(
-            list(abstracts),
-            list(sentences),
-            truncation="only_first",  # a long abstract is cut, the sentence never is
-            max_length=512,
-            padding=True,
-            return_tensors="pt",
-        ).to(device)
+        batch = encode(tokenizer, pairs[start : start + batch_size]).to(model.device)
         with torch.no_grad():
             scores.append(model(**batch).logits.cpu().numpy())
     return np.concatenate(scores)
+
+
+def nli_scores(pairs: list[tuple[str, str]]) -> np.ndarray:
+    """Contradiction, entailment and neutral scores of the frozen NLI model: nothing is trained."""
+    return model_scores(*load_pretrained(NLI_MODEL, NLI_REVISION), pairs)
