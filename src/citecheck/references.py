@@ -8,21 +8,22 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
+# Capital letters are written A-ZÀ-ÖØ-Þ, to include accented ones such as Á.
 _MARKER = r"\[\d{1,3}(?:\s*[,;–-]\s*\d{1,3})*\]"  # "[1]", "[1, 3-5]"
 
 # A full stop that ends a sentence: not the one in "J. Smith", "et al." or "Dr.".
 # shortcut: a sentence ending in one capital ("vitamin C.") is joined to the next one; upgrade to
 # a sentence-splitting library if this matters.
 _STOP = (
-    r"(?<!\b[A-Z])(?<!\bal)(?<!\bvs)(?<!\bcf)(?<!\be\.g)(?<!\bi\.e)(?<!\bFig)(?<!\bEq)"
+    r"(?<!\b[A-ZÀ-ÖØ-Þ])(?<!\bal)(?<!\bvs)(?<!\bcf)(?<!\be\.g)(?<!\bi\.e)(?<!\bFig)(?<!\bEq)"
     r"(?<!\bDr)(?<!\bProf)(?<!\bMr)(?<!\bMrs)(?<!\bMs)[.?!]"
 )
-_SENTENCE_END = re.compile(_STOP + rf"(?:\s*{_MARKER})*(?=\s+[\"“(]?[A-Z])")
+_SENTENCE_END = re.compile(_STOP + rf"(?:\s*{_MARKER})*(?=\s+[\"“(]?[A-ZÀ-ÖØ-Þ])")
 
 # "and" is never part of a name: allowing it makes long lists extremely slow to match.
 _NAME = r"[^\W\d_]+(?:[-'’ ](?!and\b)[^\W\d_]+)*"
-_VANCOUVER_NAME = _NAME + r" [A-Z]{1,3}"  # "van der Maaten L"
-_NATURE_NAME = _NAME + r", (?:[A-Z]\.[ -]?)+"  # "van der Maaten, L. J."
+_VANCOUVER_NAME = _NAME + r" [A-ZÀ-ÖØ-Þ]{1,3}"  # "van der Maaten L"
+_NATURE_NAME = _NAME + r", (?:[A-ZÀ-ÖØ-Þ]\.[ -]?)+"  # "van der Maaten, L. J."
 
 
 def _author_list(name: str) -> str:
@@ -50,7 +51,7 @@ _AFTER_THE_YEAR = re.compile(r"https?://.*|\b(?:doi|accessed|available|retrieved
 
 _ET_AL = re.compile(r",?\s*(?:\bet al\b|…|\. ?\. ?\.).*")
 _INITIALS = re.compile(r"(?:[^\W\d_]\.?-?){1,4}")
-_PARTICLES = {"van", "von", "der", "den", "de", "del", "di", "da", "du", "la", "le", "ter", "ten"}
+PARTICLES = {"van", "von", "der", "den", "de", "del", "di", "da", "du", "la", "le", "ter", "ten"}
 # Letters that Unicode does not split into a plain letter and an accent.
 _SPECIAL_LETTERS = str.maketrans(
     {"ø": "o", "ł": "l", "đ": "d", "ß": "ss", "æ": "ae", "œ": "oe", "ı": "i"}
@@ -82,9 +83,12 @@ def normalise(text: str) -> str:
 
 
 def name_words(name: str) -> set[str]:
-    """The words of a name without particles, unless it is only a particle ("Le")."""
-    words = set(normalise(re.sub(r"['’]", "", name)).split())
-    return words - _PARTICLES or words
+    return set(normalise(re.sub(r"['’]", "", name)).split())
+
+
+def without_particles(words: set[str]) -> set[str]:
+    """{"van", "der", "maaten"} -> {"maaten"}. A name that is only a particle ("Le") is kept."""
+    return words - PARTICLES or words
 
 
 def _marker_numbers(marker: str) -> list[int]:

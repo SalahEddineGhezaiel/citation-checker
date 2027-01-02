@@ -12,9 +12,10 @@ from citecheck.references import (
     normalise,
     parse_entry,
     split_bibliography,
+    without_particles,
 )
 
-SIMILAR_TITLE = 0.70  # starting value, to be chosen in step 3
+SIMILAR_TITLE = 0.70  # chosen on the tuning half by scripts/evaluate_stage1.py
 
 
 @dataclass(frozen=True)
@@ -40,7 +41,10 @@ def _same_authors(surnames: tuple[str, ...], et_al: bool, names: tuple[str, ...]
     """Each surname must be in the full name at the same place. "et al." allows missing ones."""
     if len(surnames) > len(names) or (len(surnames) < len(names) and not et_al):
         return False
-    return all(name_words(s) <= name_words(n) for s, n in zip(surnames, names, strict=False))
+    return all(
+        without_particles(name_words(s)) <= name_words(n)
+        for s, n in zip(surnames, names, strict=False)
+    )
 
 
 def _differences(entry: Entry, record: Record) -> tuple[str, ...]:
@@ -68,13 +72,13 @@ def _abstract(best: Record, records: list[Record]) -> str | None:
     return None
 
 
-def compare(entry: Entry, records: list[Record]) -> Result:
+def compare(entry: Entry, records: list[Record], similar_title: float) -> Result:
     same = [r for r in records if _same_title(entry.title, r.title)]
     similar = [
         r
         for r in records
-        if _similarity(entry.title, r.title) >= SIMILAR_TITLE
-        and _same_authors(entry.authors[:1], True, r.authors)
+        if _same_authors(entry.authors[:1], True, r.authors)
+        and _similarity(entry.title, r.title) >= similar_title
     ]
     if same:
         # Several papers can share a title ("Deep learning"): right authors count most.
@@ -95,15 +99,15 @@ def compare(entry: Entry, records: list[Record]) -> Result:
     return Result(verdict, differences, _abstract(best, records))
 
 
-def check_entry(text: str) -> Result:
+def check_entry(text: str, similar_title: float = SIMILAR_TITLE) -> Result:
     """Check one bibliography entry. "not found" needs two valid answers from OpenAlex."""
     entry = parse_entry(text)
     if entry is None:
         return Result("unreadable", reason="title, authors or year not recognised")
     try:
-        result = compare(entry, search("search.title", entry.title))
+        result = compare(entry, search("search.title", entry.title), similar_title)
         if result.verdict == "not found":
-            result = compare(entry, search("search", entry.title))
+            result = compare(entry, search("search", entry.title), similar_title)
     except LookupFailed as err:
         return Result("lookup failed", reason=str(err))
     return result

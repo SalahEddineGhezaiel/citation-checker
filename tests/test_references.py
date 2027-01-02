@@ -8,6 +8,7 @@ from citecheck.references import (
     normalise,
     parse_entry,
     split_bibliography,
+    without_particles,
 )
 
 DEEP_LEARNING = Entry("Deep learning", ("LeCun", "Bengio", "Hinton"), 2015, et_al=False)
@@ -133,8 +134,11 @@ def test_normalise(raw, expected):
 
 
 def test_particles_are_ignored_unless_they_are_the_whole_name():
-    assert name_words("van der Maaten") == name_words("Maaten") == {"maaten"}
-    assert name_words("Le") == {"le"}
+    assert without_particles({"van", "der", "maaten"}) == {"maaten"}
+    assert without_particles({"le"}) == {"le"}
+
+
+def test_apostrophes_in_names_do_not_matter():
     assert name_words("O’Brien") == name_words("OBrien")
 
 
@@ -143,3 +147,16 @@ def test_long_author_lists_are_fast():
     for separator in (", ", " and ", " "):
         assert parse_entry(separator.join(["Smith J"] * 200)) is None
         assert parse_entry(separator.join(["Smith, J."] * 200) + "!") is None
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Gil, R. & Ferrer, Á. Deep learning. Nature 521, 436 (2015).",
+        "Gil R, Ferrer Á. Deep learning. Nature. 2015;521:436.",
+        'R. Gil and Á. Ferrer, "Deep learning," Nature, 2015.',
+        "Gil, R., & Ferrer, Á. (2015). Deep learning. Nature.",
+    ],
+)
+def test_accented_initials(text):
+    assert parse_entry(text) == Entry("Deep learning", ("Gil", "Ferrer"), 2015, et_al=False)

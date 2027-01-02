@@ -1,0 +1,674 @@
+{
+  "half": "tuning",
+  "date": "2027-01-02",
+  "seed": 0,
+  "n_references": 65,
+  "threshold": 0.7,
+  "mean_f1": 0.8822,
+  "errors": {
+    "year": {
+      "precision": {
+        "value": 0.7326,
+        "counts": [
+          63,
+          86
+        ]
+      },
+      "recall": {
+        "value": 0.9692,
+        "counts": [
+          63,
+          65
+        ]
+      },
+      "f1": {
+        "value": 0.8344,
+        "counts": [
+          126,
+          151
+        ]
+      },
+      "flagged_in_any_way": {
+        "value": 0.9846,
+        "counts": [
+          64,
+          65
+        ]
+      }
+    },
+    "authors": {
+      "precision": {
+        "value": 0.8125,
+        "counts": [
+          65,
+          80
+        ]
+      },
+      "recall": {
+        "value": 1.0,
+        "counts": [
+          65,
+          65
+        ]
+      },
+      "f1": {
+        "value": 0.8966,
+        "counts": [
+          130,
+          145
+        ]
+      },
+      "flagged_in_any_way": {
+        "value": 1.0,
+        "counts": [
+          65,
+          65
+        ]
+      }
+    },
+    "title": {
+      "precision": {
+        "value": 1.0,
+        "counts": [
+          52,
+          52
+        ]
+      },
+      "recall": {
+        "value": 0.8,
+        "counts": [
+          52,
+          65
+        ]
+      },
+      "f1": {
+        "value": 0.8889,
+        "counts": [
+          104,
+          117
+        ]
+      },
+      "flagged_in_any_way": {
+        "value": 1.0,
+        "counts": [
+          65,
+          65
+        ]
+      }
+    },
+    "not found": {
+      "precision": {
+        "value": 0.8333,
+        "counts": [
+          65,
+          78
+        ]
+      },
+      "recall": {
+        "value": 1.0,
+        "counts": [
+          65,
+          65
+        ]
+      },
+      "f1": {
+        "value": 0.9091,
+        "counts": [
+          130,
+          143
+        ]
+      },
+      "flagged_in_any_way": {
+        "value": 1.0,
+        "counts": [
+          65,
+          65
+        ]
+      }
+    }
+  },
+  "false_alarm_rate": {
+    "value": 0.1846,
+    "counts": [
+      12,
+      65
+    ]
+  },
+  "false_alarms_by_flag": {
+    "year": 9,
+    "authors": 6,
+    "title": 0,
+    "not found": 0
+  },
+  "abstract_coverage": {
+    "value": 0.9231,
+    "counts": [
+      60,
+      65
+    ]
+  },
+  "unreadable_unchanged": {
+    "value": 0.0,
+    "counts": [
+      0,
+      65
+    ]
+  },
+  "unreadable_all_versions": {
+    "value": 0.0,
+    "counts": [
+      0,
+      325
+    ]
+  },
+  "row_ids": [
+    97,
+    776,
+    42,
+    552,
+    233,
+    292,
+    526,
+    904,
+    1032,
+    968,
+    751,
+    892,
+    944,
+    614,
+    804,
+    1004,
+    542,
+    264,
+    739,
+    486,
+    521,
+    548,
+    278,
+    438,
+    104,
+    535,
+    984,
+    622,
+    921,
+    982,
+    689,
+    267,
+    671,
+    1083,
+    377,
+    698,
+    55,
+    229,
+    290,
+    1011,
+    362,
+    908,
+    106,
+    940,
+    232,
+    609,
+    181,
+    150,
+    901,
+    79,
+    624,
+    863,
+    468,
+    480,
+    981,
+    1108,
+    251,
+    616,
+    1024,
+    371,
+    38,
+    843,
+    483,
+    471,
+    286
+  ],
+  "failures": [
+    {
+      "row": 42,
+      "layout": "Vancouver",
+      "version": "title",
+      "verdict": "not found",
+      "mismatched": []
+    },
+    {
+      "row": 292,
+      "layout": "IEEE",
+      "version": "unchanged",
+      "verdict": "mismatched",
+      "mismatched": [
+        "year"
+      ]
+    },
+    {
+      "row": 292,
+      "layout": "IEEE",
+      "version": "authors",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 292,
+      "layout": "IEEE",
+      "version": "title",
+      "verdict": "not found",
+      "mismatched": []
+    },
+    {
+      "row": 904,
+      "layout": "Nature",
+      "version": "unchanged",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors"
+      ]
+    },
+    {
+      "row": 904,
+      "layout": "Nature",
+      "version": "year",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 904,
+      "layout": "Nature",
+      "version": "title",
+      "verdict": "mismatched",
+      "mismatched": [
+        "title",
+        "authors"
+      ]
+    },
+    {
+      "row": 264,
+      "layout": "IEEE",
+      "version": "title",
+      "verdict": "not found",
+      "mismatched": []
+    },
+    {
+      "row": 278,
+      "layout": "Vancouver",
+      "version": "unchanged",
+      "verdict": "mismatched",
+      "mismatched": [
+        "year"
+      ]
+    },
+    {
+      "row": 278,
+      "layout": "Vancouver",
+      "version": "authors",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 278,
+      "layout": "Vancouver",
+      "version": "title",
+      "verdict": "mismatched",
+      "mismatched": [
+        "title",
+        "year"
+      ]
+    },
+    {
+      "row": 535,
+      "layout": "IEEE",
+      "version": "unchanged",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors"
+      ]
+    },
+    {
+      "row": 535,
+      "layout": "IEEE",
+      "version": "year",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 535,
+      "layout": "IEEE",
+      "version": "title",
+      "verdict": "mismatched",
+      "mismatched": [
+        "title",
+        "authors"
+      ]
+    },
+    {
+      "row": 984,
+      "layout": "Vancouver",
+      "version": "unchanged",
+      "verdict": "mismatched",
+      "mismatched": [
+        "year"
+      ]
+    },
+    {
+      "row": 984,
+      "layout": "Vancouver",
+      "version": "authors",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 984,
+      "layout": "Vancouver",
+      "version": "title",
+      "verdict": "mismatched",
+      "mismatched": [
+        "title",
+        "year"
+      ]
+    },
+    {
+      "row": 622,
+      "layout": "Nature",
+      "version": "unchanged",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 622,
+      "layout": "Nature",
+      "version": "year",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 622,
+      "layout": "Nature",
+      "version": "authors",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 622,
+      "layout": "Nature",
+      "version": "title",
+      "verdict": "not found",
+      "mismatched": []
+    },
+    {
+      "row": 921,
+      "layout": "APA",
+      "version": "unchanged",
+      "verdict": "mismatched",
+      "mismatched": [
+        "year"
+      ]
+    },
+    {
+      "row": 921,
+      "layout": "APA",
+      "version": "authors",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 921,
+      "layout": "APA",
+      "version": "title",
+      "verdict": "mismatched",
+      "mismatched": [
+        "title",
+        "year"
+      ]
+    },
+    {
+      "row": 982,
+      "layout": "IEEE",
+      "version": "unchanged",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors"
+      ]
+    },
+    {
+      "row": 982,
+      "layout": "IEEE",
+      "version": "year",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 982,
+      "layout": "IEEE",
+      "version": "title",
+      "verdict": "not found",
+      "mismatched": []
+    },
+    {
+      "row": 671,
+      "layout": "APA",
+      "version": "unchanged",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 671,
+      "layout": "APA",
+      "version": "year",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors"
+      ]
+    },
+    {
+      "row": 671,
+      "layout": "APA",
+      "version": "authors",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 671,
+      "layout": "APA",
+      "version": "title",
+      "verdict": "mismatched",
+      "mismatched": [
+        "title",
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 377,
+      "layout": "Vancouver",
+      "version": "title",
+      "verdict": "not found",
+      "mismatched": []
+    },
+    {
+      "row": 908,
+      "layout": "IEEE",
+      "version": "title",
+      "verdict": "not found",
+      "mismatched": []
+    },
+    {
+      "row": 940,
+      "layout": "Nature",
+      "version": "unchanged",
+      "verdict": "mismatched",
+      "mismatched": [
+        "year"
+      ]
+    },
+    {
+      "row": 940,
+      "layout": "Nature",
+      "version": "authors",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 940,
+      "layout": "Nature",
+      "version": "title",
+      "verdict": "mismatched",
+      "mismatched": [
+        "title",
+        "year"
+      ]
+    },
+    {
+      "row": 181,
+      "layout": "Vancouver",
+      "version": "title",
+      "verdict": "not found",
+      "mismatched": []
+    },
+    {
+      "row": 468,
+      "layout": "APA",
+      "version": "title",
+      "verdict": "not found",
+      "mismatched": []
+    },
+    {
+      "row": 981,
+      "layout": "Vancouver",
+      "version": "title",
+      "verdict": "not found",
+      "mismatched": []
+    },
+    {
+      "row": 1108,
+      "layout": "Nature",
+      "version": "unchanged",
+      "verdict": "mismatched",
+      "mismatched": [
+        "year"
+      ]
+    },
+    {
+      "row": 1108,
+      "layout": "Nature",
+      "version": "year",
+      "verdict": "found",
+      "mismatched": []
+    },
+    {
+      "row": 1108,
+      "layout": "Nature",
+      "version": "authors",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 1108,
+      "layout": "Nature",
+      "version": "title",
+      "verdict": "not found",
+      "mismatched": []
+    },
+    {
+      "row": 1024,
+      "layout": "Vancouver",
+      "version": "unchanged",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 1024,
+      "layout": "Vancouver",
+      "version": "year",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 1024,
+      "layout": "Vancouver",
+      "version": "authors",
+      "verdict": "mismatched",
+      "mismatched": [
+        "authors",
+        "year"
+      ]
+    },
+    {
+      "row": 1024,
+      "layout": "Vancouver",
+      "version": "title",
+      "verdict": "not found",
+      "mismatched": []
+    },
+    {
+      "row": 471,
+      "layout": "Nature",
+      "version": "title",
+      "verdict": "not found",
+      "mismatched": []
+    }
+  ],
+  "mean_f1_per_threshold": {
+    "0.95": 0.7335,
+    "0.9": 0.8484,
+    "0.85": 0.8783,
+    "0.8": 0.8822,
+    "0.75": 0.8822,
+    "0.7": 0.8822,
+    "0.65": 0.8822,
+    "0.6": 0.8822,
+    "0.55": 0.8822,
+    "0.5": 0.8822
+  }
+}

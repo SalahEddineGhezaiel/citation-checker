@@ -15,9 +15,20 @@ Deadline: 2027-01-04, submission and defence on the same day. Day-by-day targets
   a full stop (ACL style), are reported as unreadable.
 - Known limits: a title with a question in the middle ("Is it? A survey") is cut at the "?", and an
   interval without a zero, such as [1, 5], is read as a citation.
-- OpenAlex allows about 100 searches a day without a key. Step 3 needs about 600, so it needs a free
-  key, which Abderrahmen creates himself.
-- Next: step 3, evaluation. It also chooses the title similarity limit (0.70 for now).
+- OpenAlex allows about 100 searches a day without a key, and 1,000 with a free key in
+  `.openalex_key` (never committed or printed).
+- Step 3 is coded and the tuning half is scored (`results/stage1_tuning.json`): 65 references, 5
+  versions each. Threshold 0.70: every value tried from 0.50 to 0.80 gives the same score. F1: year
+  0.834, authors 0.897, altered title 0.889, invented title 0.909. These are tuning scores.
+- Joining the words of the second search with OR raised the mean F1 on the tuning half from 0.689 to
+  0.882. 13 of 65 altered titles are still "not found" instead of "mismatched" (53 before). All 65
+  invented titles are still "not found".
+- False alarms on the tuning half: 12 of 65 real references (18.5%). In 7 of them, OpenAlex gives the
+  year after the dataset's year. We keep the strict year rule.
+- Abstract coverage on the tuning half: 60 of 65 (92.3%). Probably too optimistic: every paper in our
+  dataset has an abstract, which is not true of papers in general.
+- Next: `scripts/evaluate_stage1.py --final`. It works only once, and nothing in Stage 1 may change
+  after it.
 
 ## Stage 2 (Salah, branch `stage2`)
 

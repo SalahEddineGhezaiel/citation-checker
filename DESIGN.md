@@ -43,6 +43,8 @@ Exists today:
 | `src/citecheck/lookup.py` | Searches OpenAlex and caches its answers in `data/cache/` |
 | `src/citecheck/matching.py` | Compares an entry with the search results and gives the verdict |
 | `scripts/check_references.py` | Shows Stage 1 on a small sample |
+| `src/citecheck/inject.py` | Writes a reference as a bibliography entry, and makes wrong versions of it |
+| `scripts/evaluate_stage1.py` | Chooses the title threshold, then scores Stage 1 once on the other half |
 | `scripts/select_gold.py`, `scripts/eda.py` | Write `data/splits/gold.json` and `results/eda.json` |
 
 Planned flow:
@@ -86,8 +88,13 @@ The last two say nothing about whether the paper exists.
 | Stage 1 is rule-based | Field comparison needs no training and is easy to explain |
 | Stage 1 truth comes from the errors we inject | Lookup services do not share the dataset's IDs |
 | Lookup service: OpenAlex | In a small test on 30 cited papers it had the most abstracts, which Stage 2 needs. Its data is free to reuse (CC0), and only the title is sent |
-| "Not found" needs two valid answers: a title search, then a general search | The title search misses a paper when one title word differs or is stored differently. The general search also reads abstracts and full texts, so it can still return it. Calling a real paper "not found" is our worst mistake |
-| An entry is "mismatched" if the title is equal, or if it is similar (0.70, to be tuned in step 3) and the first author is the same | One changed word can reverse a title and still look 98% similar, so "nearly equal" is never "found" |
+| "Not found" needs two valid answers: a title search, then a general search | The title search needs every word, so it misses a paper when one title word is wrong or stored differently. Calling a real paper "not found" is our worst mistake |
+| The general search joins the title words with OR | OpenAlex needs every word by default, so one wrong word hid the paper in both searches: 53 of 65 altered titles were "not found". With OR, the papers sharing the most words come first. Chosen on the tuning half, before any search on the report half |
+| The year must be equal, without tolerance | Allowing one year of difference would hide real one-year errors |
+| An entry is "mismatched" if the title is equal, or if it is similar (at least 0.70, chosen on the tuning half) and the first author is the same | One changed word can reverse a title and still look 98% similar, so "nearly equal" is never "found" |
+| Stage 1 is evaluated on 130 references, one per citing paper: 65 to tune, 65 to report | Free searches are limited, and one per citing paper keeps the halves independent. At most 865 searches: 342 for the first tuning and a small test of OR, 133 to tune again with OR, and at most 390 for the report half |
+| The OpenAlex key is in `.openalex_key`, ignored by git, and sent in a header | It can never reach the cache, an error message or `results/` |
+| No Stage 1 scores are written if a lookup failed; unreadable entries stay in every total | A bad connection must not change the scores, and hiding unreadable entries would improve them |
 | Failed lookups are not cached | The next run asks again |
 | Lookups are cached on disk | Evaluation runs offline and is repeatable |
 | `results/` is committed, numbers only | Every reported number can be traced |
@@ -134,7 +141,7 @@ or the error analysis.
 
 ### 3. Stage 1 evaluation (Abderrahmen)
 - Goal: measure how well Stage 1 works.
-- Build: about 200 real references with injected errors (year, authors, altered title, invented
+- Build: 130 real references with injected errors (year, authors, altered title, invented
   title). Choose thresholds on one half and report on the other, keeping all
   versions of a reference in the same half. Review the failures by hand.
 - Done when: one script writes the per-error metrics, false-alarm rate and abstract coverage to

@@ -41,8 +41,8 @@ def test_et_al_allows_missing_authors(openalex):
 def test_invented_paper_is_searched_twice(openalex):
     asked = openalex([], [OTHER])
     assert check_entry("Doe J. Pigeons forecast rain. Nature. 2021;1:1.") == Result("not found")
-    assert "?search.title=" in asked[0]
-    assert "?search=" in asked[1]
+    assert "?search.title=" in asked[0].full_url
+    assert "?search=" in asked[1].full_url
 
 
 def test_similar_title_by_someone_else_is_not_found(openalex):
@@ -74,6 +74,11 @@ def test_accents_and_hyphens_do_not_matter(openalex):
     openalex([make_work("Pretraining Poincaré‐maps", ["Søren Müller-Lüdenscheidt"], 2020)])
     entry = "Muller-Ludenscheidt S. Pre-training Poincare maps. Nature. 2020;1:1."
     assert check_entry(entry).verdict == "found"
+
+
+def test_surnames_that_look_like_particles(openalex):
+    openalex([make_work("A study of rain", ["Lanying Du", "Suvranu De", "Quoc Le"], 2020)])
+    assert check_entry("Du L, De S, Le Q. A study of rain. Nature. 2020;1:1.").verdict == "found"
 
 
 def test_best_of_several_papers_with_the_same_title(openalex):
