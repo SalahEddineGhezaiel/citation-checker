@@ -43,7 +43,10 @@ Deadline: 2027-01-04, submission and defence on the same day. Day-by-day targets
   wrong. The entries are written by our script in four layouts, so real ones will be less regular.
 - Joining the words of the second search with OR was chosen on the tuning half, where it raised the
   mean F1 from 0.689 to 0.882.
-- Next: a pull request from `stage1` to `main` that Salah reviews, then step 7.
+- Step 7: `pipeline.py` and the demo page (`scripts/demo.py`) are written on branch `step7`. The example
+  works without internet, from OpenAlex answers saved in `data/cache/`.
+- In the example, the real paper "Adam" with one wrong title word is "not found": a known kind of mistake.
+- Next: a pull request from `step7` to `main` that Salah reviews, then the report and the slides.
 
 ## Stage 2 (Salah, branch `stage2`)
 
@@ -62,7 +65,6 @@ Deadline: 2027-01-04, submission and defence on the same day. Day-by-day targets
   or if the sentence has no words besides its markers.
 - After changing the training code, delete `results/finetuned_predictions.json`: saved runs do not
   notice code changes.
-- The final model has not been run on the gold set. That happens once, in step 6.
 - Done: step 6, except the examples of errors, which go in the report. The gold set was scored once
   (`results/gold.json`): do not change the model, the labels or the settings any more.
 - Agreement on the 40 shared rows (first answers): Cohen's kappa 0.370 (95% interval 0.152-0.564) for 3
@@ -77,14 +79,8 @@ Deadline: 2027-01-04, submission and defence on the same day. Day-by-day targets
   The model calls 30 of the 71 contradicted claims supported.
 - Errors: 53 of 99 gold pairs (3 classes). Rates per group are in `results/errors.json`; gold and
   cross-validation disagree on which groups are harder, so they show no clear pattern.
-- Next: step 7, and a pull request from `stage2` to `main` that Abderrahmen reviews.
-
-## Both
-
-- Next: write the labelling rules, then label the gold set (step 6). Not started.
 
 ## Known issues
 
-- Training on the 4 GB GPU is untested.
 - Every dataset row has an abstract, so "cannot verify" can only be measured on real lookups.
 - Setup from a fresh clone was checked by CI on Linux, not on a second Windows machine.

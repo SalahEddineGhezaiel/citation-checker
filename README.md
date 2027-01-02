@@ -23,6 +23,24 @@ uv run pytest      # run the tests
 The pretrained model needs PyTorch, a large optional download: `uv sync --extra model`. It uses an NVIDIA GPU
 if there is one. A plain `uv sync` removes it again.
 
+## Demo
+
+A page on your own computer: paste a text and its bibliography, and get one result per citation.
+
+1. Get the final model, which is not in git (about 560 MB). Either copy the folder `models/final/` from a computer
+   that has it, or download the dataset (see [Data](#data)) and train it, preferably on an NVIDIA GPU:
+   `uv run --extra model python scripts/train_final.py`
+2. From the project folder, start the page:
+
+   ```bash
+   uv run --extra demo python scripts/demo.py
+   ```
+3. When the terminal shows `http://127.0.0.1:7860`, open it in a browser and press **Check**. Ctrl+C stops it.
+
+The page opens with an example that works without internet, once the packages and the model are installed.
+Other references are looked up in [OpenAlex](https://openalex.org), which receives only their titles.
+Every result needs a human check: the tool also flags correct references.
+
 ## Data
 
 We use the **SemanticCite dataset** (Haan, 2025, [arXiv:2511.16198](https://arxiv.org/abs/2511.16198)):
@@ -58,16 +76,18 @@ human-labelled gold set of 100 pairs (`data/splits/gold.json`), which is never u
 | `uv run python scripts/agreement.py` | Locks the first answers, agreement → `results/agreement.json` |
 | `uv run python scripts/freeze_gold.py` | Final gold labels → `data/labels/gold_labels.json`, counts → `results/gold_labelling.json` |
 | `uv run --extra model python scripts/score_gold.py` | Gold-set scores, once → `results/gold.json`, `results/gold_predictions.json` |
+| `uv run --extra demo python scripts/demo.py` | The demo page, see [Demo](#demo) |
 | `uv run --extra model python scripts/error_analysis.py` | Error rates → `results/errors.json`, sheet of the gold errors → `data/labels/errors.xlsx` (not committed) |
 
 ## Layout
 
 ```
 src/citecheck/   library code (data loading, splits, stage 1, stage 2, pipeline)
-scripts/         one script per experiment; each writes its numbers to results/
+scripts/         one script per experiment, each writes its numbers to results/; and the demo page
 tests/           unit tests, run on small synthetic fixtures (CI has no access to the dataset)
 results/         committed experiment outputs (numbers only, no dataset content)
 data/splits/     committed split definitions (paper IDs only, no dataset content)
+data/cache/      saved OpenAlex answers; only those of the demo example are committed
 ```
 
 ## Licence
