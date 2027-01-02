@@ -6,7 +6,8 @@ Input: English plain text with `[n]` citations, plus its numbered bibliography.
 
 Output for each citation:
 
-1. **Existence**: found / fields mismatched (and which ones) / not found.
+1. **Existence**: found / fields mismatched (and which ones) / not found, or lookup failed /
+   unreadable when we could not check.
 2. **Support**: supported / partially supported / unsupported, with the evidence passage, or
    "cannot verify" when no abstract is available.
 
@@ -38,6 +39,10 @@ Exists today:
 |---|---|
 | `src/citecheck/data.py` | Loads the dataset JSON into validated `Example` records |
 | `src/citecheck/splits.py` | Selects the gold set by whole citing paper |
+| `src/citecheck/references.py` | Finds `[n]` citations and splits bibliography entries into fields |
+| `src/citecheck/lookup.py` | Searches OpenAlex and caches its answers in `data/cache/` |
+| `src/citecheck/matching.py` | Compares an entry with the search results and gives the verdict |
+| `scripts/check_references.py` | Shows Stage 1 on a small sample |
 | `scripts/select_gold.py`, `scripts/eda.py` | Write `data/splits/gold.json` and `results/eda.json` |
 
 Planned flow:
@@ -51,9 +56,20 @@ text + bibliography
    -> one result per citation
 ```
 
-**Contract between the stages.** Stage 1 returns a verdict, the mismatched fields and
-`abstract: str | None`. Stage 2 is a function that takes `(sentence: str, abstract: str)` and returns
-a label and an evidence sentence. Agree with the other member before changing this.
+**Contract between the stages.** Stage 1 returns a verdict, the mismatched fields,
+`abstract: str | None` and a reason when it could not check. Stage 2 is a function that takes
+`(sentence: str, abstract: str)` and returns a label and an evidence sentence. Agree with the other
+member before changing this.
+
+| Verdict | Meaning | Abstract |
+|---|---|---|
+| found | Title, authors and year all agree | The paper's, or `None` if OpenAlex has none |
+| mismatched | The paper was identified, but at least one field differs | Same |
+| not found | Both searches gave a valid answer, and neither contains the paper | `None` |
+| lookup failed | No usable answer: no connection, daily limit reached, broken or incomplete answer | `None` |
+| unreadable | The entry is missing from the bibliography, or its title, authors or year cannot be read | `None` |
+
+The last two say nothing about whether the paper exists.
 
 ## Decisions
 
@@ -69,6 +85,10 @@ a label and an evidence sentence. Agree with the other member before changing th
 | Abstract is the main evidence | The demo only gets abstracts, never full text |
 | Stage 1 is rule-based | Field comparison needs no training and is easy to explain |
 | Stage 1 truth comes from the errors we inject | Lookup services do not share the dataset's IDs |
+| Lookup service: OpenAlex | In a small test on 30 cited papers it had the most abstracts, which Stage 2 needs. Its data is free to reuse (CC0), and only the title is sent |
+| "Not found" needs two valid answers: a title search, then a general search | The title search misses a paper when one title word differs or is stored differently. The general search also reads abstracts and full texts, so it can still return it. Calling a real paper "not found" is our worst mistake |
+| An entry is "mismatched" if the title is equal, or if it is similar (0.70, to be tuned in step 3) and the first author is the same | One changed word can reverse a title and still look 98% similar, so "nearly equal" is never "found" |
+| Failed lookups are not cached | The next run asks again |
 | Lookups are cached on disk | Evaluation runs offline and is repeatable |
 | `results/` is committed, numbers only | Every reported number can be traced |
 | One branch per stage, merged by pull request | Parallel work, and visible contributions |
@@ -82,8 +102,6 @@ a label and an evidence sentence. Agree with the other member before changing th
 
 Still open:
 
-- **Lookup service**: OpenAlex, Crossref or Semantic Scholar. Decided in step 1 from a small test of
-  title matches, abstract coverage, rate limits and terms of use.
 - **Training hardware**: RTX 3050 (4 GB) first, Colab as the backup.
 
 ## Plan

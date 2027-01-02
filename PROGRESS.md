@@ -9,7 +9,15 @@ Deadline: 2027-01-04, submission and defence on the same day. Day-by-day targets
 
 ## Stage 1 (Abderrahmen, branch `stage1`)
 
-- Next: step 1, parsing and lookup.
+- Done: steps 1 and 2. `check_citations(text, bibliography)` in
+  `matching.py` gives one result per citation. Sample: `uv run python scripts/check_references.py`.
+- Parsing reads APA, IEEE, Vancouver and Nature entries. Others, such as full first names followed by
+  a full stop (ACL style), are reported as unreadable.
+- Known limits: a title with a question in the middle ("Is it? A survey") is cut at the "?", and an
+  interval without a zero, such as [1, 5], is read as a citation.
+- OpenAlex allows about 100 searches a day without a key. Step 3 needs about 600, so it needs a free
+  key, which Abderrahmen creates himself.
+- Next: step 3, evaluation. It also chooses the title similarity limit (0.70 for now).
 
 ## Stage 2 (Salah, branch `stage2`)
 
@@ -51,7 +59,6 @@ Deadline: 2027-01-04, submission and defence on the same day. Day-by-day targets
 
 ## Known issues
 
-- The lookup service is not chosen yet.
 - Training on the 4 GB GPU is untested.
 - Every dataset row has an abstract, so "cannot verify" can only be measured on real lookups.
 - Setup from a fresh clone was checked by CI on Linux, not on a second Windows machine.
