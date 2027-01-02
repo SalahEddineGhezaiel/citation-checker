@@ -11,6 +11,9 @@ data/labels/*.xlsx
 data/cache/
 models/
 
+# OpenAlex key, never committed
+.openalex_key*
+
 # Editors / OS
 .vscode/
 .idea/

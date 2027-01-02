@@ -1,5 +1,6 @@
-"""Synthetic rows in the exact SemanticCite format (the real dataset is not in the repo)."""
+"""Synthetic SemanticCite rows and OpenAlex answers, so the tests need no dataset and no network."""
 
+import io
 import json
 
 import pytest
@@ -39,3 +40,38 @@ def write_dataset(tmp_path):
         return path
 
     return _write
+
+
+def make_work(title: str, authors: list[str], year: int, abstract: str | None = "We study X."):
+    """One paper in the format of an OpenAlex answer."""
+    index = {word: [i] for i, word in enumerate(abstract.split())} if abstract else None
+    return {
+        "title": title,
+        "publication_year": year,
+        "authorships": [{"author": {"display_name": name}} for name in authors],
+        "abstract_inverted_index": index,
+    }
+
+
+@pytest.fixture
+def openalex(monkeypatch, tmp_path):
+    """Replace the network with made-up answers, given in order. Returns the list of requests."""
+    monkeypatch.setattr("citecheck.lookup.CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr("citecheck.lookup.KEY_FILE", tmp_path / "key")  # never the real key
+
+    def _answer_with(*answers):
+        waiting, asked = list(answers), []
+
+        def fake_urlopen(request, timeout):
+            asked.append(request)
+            answer = waiting.pop(0)  # fails the test if there are more requests than expected
+            if isinstance(answer, Exception):
+                raise answer
+            if isinstance(answer, list):
+                answer = {"meta": {}, "results": answer}
+            return io.BytesIO(json.dumps(answer).encode())
+
+        monkeypatch.setattr("citecheck.lookup.urlopen", fake_urlopen)
+        return asked
+
+    return _answer_with

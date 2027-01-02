@@ -9,7 +9,41 @@ Deadline: 2027-01-04, submission and defence on the same day. Day-by-day targets
 
 ## Stage 1 (Abderrahmen, branch `stage1`)
 
-- Next: step 1, parsing and lookup.
+- Done: steps 1 and 2. `check_citations(text, bibliography)` in
+  `matching.py` gives one result per citation. Sample: `uv run python scripts/check_references.py`.
+- Parsing reads APA, IEEE, Vancouver and Nature entries. Others, such as full first names followed by
+  a full stop (ACL style), are reported as unreadable.
+- Known limits: a title with a question in the middle ("Is it? A survey") is cut at the "?", and an
+  interval without a zero, such as [1, 5], is read as a citation.
+- OpenAlex allows about 100 searches a day without a key, and 1,000 with a free key in
+  `.openalex_key` (never committed or printed).
+- Done: step 3. The report half was scored once (`results/stage1_report.json`): do not change Stage 1,
+  its threshold (0.70) or its settings any more. 65 references, 5 versions each, 95% intervals:
+
+  | Score | Tuning half | Report half |
+  |---|---|---|
+  | Year F1 | 0.834 | 0.790 (0.702-0.884) |
+  | Authors F1 | 0.897 | 0.841 (0.763-0.924) |
+  | Altered title F1 | 0.889 | 0.871 (0.797-0.934) |
+  | Invented title F1 | 0.909 | 0.853 (0.776-0.929) |
+  | Mean F1 | 0.882 | 0.839 |
+  | False alarms on real references | 18.5% | 29.2% (18.5-40.0) |
+  | Abstract coverage | 92.3% | 87.7% (80.0-95.4) |
+
+- Abstract coverage is probably too optimistic: every paper in our dataset has an abstract, which is
+  not true of papers in general.
+- Nearly every error is flagged in some way: 63 of 65 wrong years, and all wrong authors, altered
+  titles and invented titles. The two missed years became the year that OpenAlex gives.
+- Causes of the 19 false alarms: 7 where OpenAlex gives a later year, 5 where we cut the title at the
+  wrong place ("?", a full stop or quotation marks inside it), 3 where the dataset repeats an author,
+  3 where OpenAlex has other author names, 1 text published in several versions.
+- The 3 real papers called "not found" were all searched with a cut title. At least 2 of them are in
+  OpenAlex, so "not found" can be our mistake.
+- Limits: 65 references give wide intervals. Precision depends on the mix, and here 4 in 5 entries are
+  wrong. The entries are written by our script in four layouts, so real ones will be less regular.
+- Joining the words of the second search with OR was chosen on the tuning half, where it raised the
+  mean F1 from 0.689 to 0.882.
+- Next: a pull request from `stage1` to `main` that Salah reviews, then step 7.
 
 ## Stage 2 (Salah, branch `stage2`)
 
@@ -51,7 +85,6 @@ Deadline: 2027-01-04, submission and defence on the same day. Day-by-day targets
 
 ## Known issues
 
-- The lookup service is not chosen yet.
 - Training on the 4 GB GPU is untested.
 - Every dataset row has an abstract, so "cannot verify" can only be measured on real lookups.
 - Setup from a fresh clone was checked by CI on Linux, not on a second Windows machine.
