@@ -1,0 +1,11 @@
+{
+  "rows": 100,
+  "shared_rows_same_first_answer": 23,
+  "shared_rows_settled_by_discussion": 17,
+  "shared_rows_settled_by_tie_rule": 0,
+  "own_rows_changed_after_first_answer": {
+    "abderrahmen": 0,
+    "salah": 0
+  },
+  "cannot_judge": 1
+}

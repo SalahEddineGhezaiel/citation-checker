@@ -20,6 +20,9 @@ uv sync            # creates .venv and installs pinned dependencies from uv.lock
 uv run pytest      # run the tests
 ```
 
+The pretrained model needs PyTorch, a large optional download: `uv sync --extra model`. It uses an NVIDIA GPU
+if there is one. A plain `uv sync` removes it again.
+
 ## Data
 
 We use the **SemanticCite dataset** (Haan, 2025, [arXiv:2511.16198](https://arxiv.org/abs/2511.16198)):
@@ -30,6 +33,10 @@ It is licensed **CC BY-NC 4.0** and is **not included** in this repository.
    (the exact version we use) from its [dataset card](https://huggingface.co/datasets/sebsigma/SemanticCite-Dataset).
 2. Place it at `data/raw/SemanticCite_dataset.json`.
 
+The extra test on [SciFact](https://github.com/allenai/scifact) (claims CC BY 4.0, abstracts ODC-By 1.0) needs
+`claims_dev.jsonl` and `corpus.jsonl` from
+[its archive](https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz) in `data/raw/scifact/`.
+
 The labels are *silver* labels (from an LLM, not from experts). We measure how reliable they are with a
 human-labelled gold set of 100 pairs (`data/splits/gold.json`), which is never used for training or tuning.
 
@@ -39,6 +46,17 @@ human-labelled gold set of 100 pairs (`data/splits/gold.json`), which is never u
 |---|---|
 | `uv run python scripts/eda.py` | Dataset statistics → `results/eda.json` |
 | `uv run python scripts/select_gold.py` | Gold-set selection → `data/splits/gold.json` |
+| `uv run python scripts/make_folds.py` | Cross-validation folds → `data/splits/folds.json` |
+| `uv run python scripts/make_labelling_sheets.py <member>` | Gold labelling sheet → `data/labels/` (not committed), rules in [LABELLING.md](LABELLING.md) |
+| `uv run --extra model python scripts/baselines.py` | Baseline scores and predictions → `results/baselines.json`, `results/baselines_predictions.json` |
+| `uv run --extra model python scripts/finetune.py` | Fine-tuned scores and ablations → `results/finetuned.json`, predictions → `results/finetuned_predictions.json`. With the committed predictions and the same package versions it only recomputes the scores; from zero it takes about 2.5 hours on a 4 GB GPU |
+| `uv run --extra model python scripts/train_final.py` | Final model for `check_support` → `models/final/` (not committed) |
+| `uv run --extra model python scripts/wrong_reference.py` | Wrong-reference test, trains 5 models → `results/wrong_reference.json`, row ids and predictions → `results/wrong_reference_predictions.json` |
+| `uv run --extra model python scripts/scifact.py` | SciFact test → `results/scifact.json` |
+| `uv run python scripts/agreement.py` | Locks the first answers, agreement → `results/agreement.json` |
+| `uv run python scripts/freeze_gold.py` | Final gold labels → `data/labels/gold_labels.json`, counts → `results/gold_labelling.json` |
+| `uv run --extra model python scripts/score_gold.py` | Gold-set scores, once → `results/gold.json`, `results/gold_predictions.json` |
+| `uv run --extra model python scripts/error_analysis.py` | Error rates → `results/errors.json`, sheet of the gold errors → `data/labels/errors.xlsx` (not committed) |
 
 ## Layout
 

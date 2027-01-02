@@ -1,0 +1,33 @@
+{
+  "shared_rows": 40,
+  "rows_used": 40,
+  "rows_with_cannot_judge": 0,
+  "papers": 21,
+  "three_labels": {
+    "kappa": 0.3704,
+    "ci95": [
+      0.1517,
+      0.5638
+    ],
+    "resamples_without_kappa": 0,
+    "same_answer": 0.575
+  },
+  "two_labels": {
+    "kappa": 0.4149,
+    "ci95": [
+      0.1019,
+      0.6702
+    ],
+    "resamples_without_kappa": 0,
+    "same_answer": 0.725
+  },
+  "min_kappa": 0.6,
+  "main_result": "two_labels",
+  "disagreements": 17,
+  "bootstrap": {
+    "seed": 0,
+    "resamples": 10000,
+    "unit": "citing paper",
+    "interval": "95% percentile"
+  }
+}

@@ -7,7 +7,9 @@ __pycache__/
 
 # Data: the dataset licence (CC BY-NC 4.0) — we do not redistribute it, see README
 data/raw/
+data/labels/*.xlsx
 data/cache/
+models/
 
 # Editors / OS
 .vscode/
