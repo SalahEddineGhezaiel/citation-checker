@@ -17,18 +17,33 @@ Deadline: 2027-01-04, submission and defence on the same day. Day-by-day targets
   interval without a zero, such as [1, 5], is read as a citation.
 - OpenAlex allows about 100 searches a day without a key, and 1,000 with a free key in
   `.openalex_key` (never committed or printed).
-- Step 3 is coded and the tuning half is scored (`results/stage1_tuning.json`): 65 references, 5
-  versions each. Threshold 0.70: every value tried from 0.50 to 0.80 gives the same score. F1: year
-  0.834, authors 0.897, altered title 0.889, invented title 0.909. These are tuning scores.
-- Joining the words of the second search with OR raised the mean F1 on the tuning half from 0.689 to
-  0.882. 13 of 65 altered titles are still "not found" instead of "mismatched" (53 before). All 65
-  invented titles are still "not found".
-- False alarms on the tuning half: 12 of 65 real references (18.5%). In 7 of them, OpenAlex gives the
-  year after the dataset's year. We keep the strict year rule.
-- Abstract coverage on the tuning half: 60 of 65 (92.3%). Probably too optimistic: every paper in our
-  dataset has an abstract, which is not true of papers in general.
-- Next: `scripts/evaluate_stage1.py --final`. It works only once, and nothing in Stage 1 may change
-  after it.
+- Done: step 3. The report half was scored once (`results/stage1_report.json`): do not change Stage 1,
+  its threshold (0.70) or its settings any more. 65 references, 5 versions each, 95% intervals:
+
+  | Score | Tuning half | Report half |
+  |---|---|---|
+  | Year F1 | 0.834 | 0.790 (0.702-0.884) |
+  | Authors F1 | 0.897 | 0.841 (0.763-0.924) |
+  | Altered title F1 | 0.889 | 0.871 (0.797-0.934) |
+  | Invented title F1 | 0.909 | 0.853 (0.776-0.929) |
+  | Mean F1 | 0.882 | 0.839 |
+  | False alarms on real references | 18.5% | 29.2% (18.5-40.0) |
+  | Abstract coverage | 92.3% | 87.7% (80.0-95.4) |
+
+- Abstract coverage is probably too optimistic: every paper in our dataset has an abstract, which is
+  not true of papers in general.
+- Nearly every error is flagged in some way: 63 of 65 wrong years, and all wrong authors, altered
+  titles and invented titles. The two missed years became the year that OpenAlex gives.
+- Causes of the 19 false alarms: 7 where OpenAlex gives a later year, 5 where we cut the title at the
+  wrong place ("?", a full stop or quotation marks inside it), 3 where the dataset repeats an author,
+  3 where OpenAlex has other author names, 1 text published in several versions.
+- The 3 real papers called "not found" were all searched with a cut title. At least 2 of them are in
+  OpenAlex, so "not found" can be our mistake.
+- Limits: 65 references give wide intervals. Precision depends on the mix, and here 4 in 5 entries are
+  wrong. The entries are written by our script in four layouts, so real ones will be less regular.
+- Joining the words of the second search with OR was chosen on the tuning half, where it raised the
+  mean F1 from 0.689 to 0.882.
+- Next: a pull request from `stage1` to `main` that Salah reviews, then step 7.
 
 ## Stage 2 (Salah, branch `stage2`)
 
