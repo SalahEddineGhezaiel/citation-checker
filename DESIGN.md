@@ -46,8 +46,20 @@ Exists today:
 | `src/citecheck/inject.py` | Writes a reference as a bibliography entry, and makes wrong versions of it |
 | `scripts/evaluate_stage1.py` | Chooses the title threshold, then scores Stage 1 once on the other half |
 | `scripts/select_gold.py`, `scripts/eda.py` | Write `data/splits/gold.json` and `results/eda.json` |
+| `src/citecheck/clean.py` | Cleans a citing sentence: characters, citation markers, broken words |
+| `src/citecheck/baselines.py` | The three baselines, and TF-IDF with a linear classifier |
+| `src/citecheck/model.py` | The fine-tuned model, and `check_support`, the function from the contract |
+| `src/citecheck/evaluate.py` | Scores and confidence intervals of Stage 2 |
+| `src/citecheck/labelling.py` | Labelling sheets, locked answers, agreement and final gold labels |
+| `scripts/make_folds.py`, `scripts/baselines.py`, `scripts/finetune.py` | Folds, baseline scores, fine-tuned scores and ablations |
+| `scripts/train_final.py` | Trains the final model, saved in `models/final/` (not in git) |
+| `scripts/make_labelling_sheets.py`, `scripts/agreement.py`, `scripts/freeze_gold.py` | Gold labelling, from the sheets to the final labels |
+| `scripts/score_gold.py`, `scripts/error_analysis.py` | Gold-set scores and error rates |
+| `scripts/wrong_reference.py`, `scripts/scifact.py` | The wrong-reference test and the SciFact test |
+| `src/citecheck/pipeline.py` | Joins the stages: one row per citation, with the notes for the reader |
+| `scripts/demo.py` | The Gradio page, on this computer only |
 
-Planned flow:
+Flow:
 
 ```
 text + bibliography

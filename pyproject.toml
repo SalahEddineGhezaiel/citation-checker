@@ -9,6 +9,7 @@ dependencies = ["scikit-learn>=1.5,<1.10"]
 
 [project.optional-dependencies]
 model = ["torch>=2.6", "transformers>=4.48"]
+demo = ["citecheck[model]", "gradio>=5"]
 
 [dependency-groups]
 dev = [
